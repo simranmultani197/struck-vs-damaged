@@ -228,39 +228,59 @@ Other polish: accessible chart labels, keyboard-usable controls, responsive layo
 
 ## Division of responsibilities
 
-> **Draft, to be confirmed and edited by the team before submission.**
-
 - **Simranjeet Singh:**
-  - FAA Access-database reader and data pipeline (`pipeline/`)
-  - processed tables and coverage checks
-  - Milestone 2 report and Observable Plot sketches
-  - data-access documentation
-  - Observable Framework prototype
+  - FAA Access-database reader and data pipeline (`pipeline/`), processed tables and coverage checks
+  - data-access documentation and the Milestone 2 Observable Plot sketches
+  - Milestone 4 views for Q1 (annual trend), Q4 (components) and Q5 (phase and height)
+  - linked-filter state and data loading (`milestone4/js/app.js`)
+  - report sections: Definitions, Q1, Q4, Q5, and What changed since Milestone 3
 - **Astha Vairat:**
-  - Milestone 3 D3 views and Observable notebook
-  - Milestone 3 write-up
+  - Milestone 3 D3 views, Observable notebook and write-up
+  - Milestone 4 views for Q2–Q3 (species scatter, slope and region charts), Q6 (season and time of day), Q7 (airports) and Q8 (synthesis)
+  - website layout, styling and accessibility (`milestone4/index.html`, `milestone4/css/style.css`)
+  - report sections: Introduction, Q2–Q3, Q6, Q7, Q8
   - repository milestone organisation
-  - Milestone 4 website, linked views and write-up
 - **Both:**
   - project question and scope
-  - responses to instructor feedback
   - definitions and denominators
-  - review and testing of all views
+  - responses to instructor feedback
+  - review and testing of all views at desktop, tablet and phone widths
+  - the AI-use statement
 
 ## AI-use statement
 
-> **[TEAM TO COMPLETE before submission. Replace this block with your statement.]**
->
-> The course requires a detailed, easily found statement covering:
->
-> - **Models and tools** used, and how you accessed them (for example, the model name and the app).
-> - **Where AI was used**:
->   - coding (which files and views, e.g. `milestone4/js/views.js`, `app.js`, `index.html`, `style.css`)
->   - writing (which sections of this report and the site)
->   - debugging
->   - data work
->   - design
->   - testing (e.g. automated screenshots)
-> - **How much** of each part was AI-generated versus written or changed by the team, and what the team checked or verified itself.
->
-> Use the same statement on the website (`#ai` section of `milestone4/index.html`), in this report and in the root `README.md`.
+**Tools.** Claude (Anthropic), the Claude Opus model, used through the Claude desktop app. No other AI tools were
+used for this milestone.
+
+**Where we used AI.**
+1. *Debugging and recommendations.* We wrote the Milestone 4 website ourselves, building on our Milestone 3 D3 views
+   and the instructor feedback:
+   - `milestone4/js/views.js` (the D3 views)
+   - `milestone4/js/app.js` (data loading and linked filters)
+   - `milestone4/index.html` and `milestone4/css/style.css` (page layout and styling)
+
+   We used Claude as a debugging and review aid: we pasted error messages and code snippets to help find bugs,
+   asked for suggestions on the linked-filter logic, label overlap, responsive layout and accessibility (chart
+   labels, keyboard controls), and asked about D3 APIs and good practice. We decided which suggestions to use and
+   wrote or adapted the code ourselves.
+2. *Writing.* We used Claude to proofread this report and the website text and to suggest clearer wording. The
+   questions, findings and answers are our own, and every number was checked against the processed data.
+3. *Testing.* We used Claude to help script the screenshots in `milestone4/screenshots/` and to check the site at
+   desktop, tablet and phone widths for script errors and horizontal scrolling.
+4. *Earlier milestones.* Use of AI in Milestones 1–3 is described in each milestone's own statement (see
+   [`milestone3/README.md`](../milestone3/README.md#ai-use-statement)).
+
+**What is our own work.**
+- The project question and the analysis decisions: denominators, the damaging-strike definition, handling of
+  missing data, descoping.
+- The data pipeline design and its outputs.
+- The D3 implementation of all views and the linked interactions.
+- The written descriptions and answers in this report and on the website.
+- The choice of views, interactions and the changes made in response to feedback.
+- Testing and verification of the visualizations.
+
+In this milestone we wrote the website code, and Claude helped with debugging, code review, proofreading and
+design recommendations. The implementation, testing and decisions were ours.
+
+**Verification.** Every figure quoted here can be reproduced from the CSVs in `data/processed/`, which are produced
+by `pipeline/build.py` from the FAA download.

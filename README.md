@@ -94,8 +94,8 @@ The OurAirports coordinate join from Milestone 1 has been dropped: the descoped 
 
 ## AI use
 
-> **[TEAM TO COMPLETE before submission. Replace this block with the team's Milestone 4 AI-use statement, the same one used in `milestone4/README.md` and on the website.]**
->
-> The statement should list the models and tools used, where AI was used (code, writing, debugging, data, design, testing; name the files), and how much of each part was AI-generated versus written or changed by the team.
+**Tools.** Claude (Anthropic), the Claude Opus model, used through the Claude desktop app. No other AI tools were used.
 
-The Milestone 3 statement is kept in [`milestone3/README.md`](milestone3/README.md).
+**Milestone 4.** We wrote the website code (`milestone4/js/views.js`, `milestone4/js/app.js`, `milestone4/index.html`, `milestone4/css/style.css`) ourselves. Claude was used as a debugging and review aid (error messages, linked-filter logic, label overlap, responsive layout, accessibility, D3 APIs), to proofread the report and site text, and to help script the screenshots and multi-width checks. We decided which suggestions to use and wrote or adapted the code ourselves. The project question, analysis decisions, pipeline design, D3 implementation, written answers and verification are our own work. Full statement: [`milestone4/README.md`](milestone4/README.md#ai-use-statement) and the [website](https://simranmultani197.github.io/struck-vs-damaged/milestone4/#ai).
+
+The Milestone 3 statement is kept in [`milestone3/README.md`](milestone3/README.md#ai-use-statement).
