@@ -1,6 +1,10 @@
 # Struck vs. Damaged
 
-**What gets hit most is not what brings aircraft down:** 357,987 FAA wildlife strike reports, 1990–2026.
+**What gets hit most is not what damages aircraft:** 357,987 FAA wildlife strike reports, 1990–2026.
+
+**▶ Primary interface (Milestone 4): <https://simranmultani197.github.io/struck-vs-damaged/milestone4/>** · report: [`milestone4/README.md`](milestone4/README.md)
+
+> **AI-use notice.** This repository was produced with AI assistance. See [AI use](#ai-use) below for the full statement.
 
 Team 10 (Flight Risk): Simranjeet Singh (xs2797), Astha Vairat (aav7237). CS-GY 6313 Information Visualization, NYU Tandon, Fall 2026.
 
@@ -10,7 +14,8 @@ We separate how often a species is struck (frequency) from how likely a reported
 
 | Milestone | Where to look |
 | --- | --- |
-| **3 · First D3 draft (current)** | **[`milestone3/README.md`](milestone3/README.md)**: write-up with every question, its D3 chart and code. Observable notebook: https://observablehq.com/d/459b21075dde1498. To run locally: `python3 -m http.server 8000`, then open <http://localhost:8000/milestone3/index.html> |
+| **4 · Final visualizations (current)** | **Website (primary interface): <https://simranmultani197.github.io/struck-vs-damaged/milestone4/>**. Report: **[`milestone4/README.md`](milestone4/README.md)**. Source: `milestone4/`. To run locally: `python3 -m http.server 8000` from the repository root, then open <http://localhost:8000/milestone4/> |
+| 3 · First D3 draft | [`milestones/milestone3.md`](milestones/milestone3.md) (README snapshot), [`milestone3/README.md`](milestone3/README.md), notebook https://observablehq.com/d/459b21075dde1498 (kept as a record, not updated) |
 | 2 · Data analysis & sketches | [`milestones/milestone2.md`](milestones/milestone2.md) (README snapshot), `sketches/`, `docs/sample_tables.md`, M2 Observable sketch notebook below |
 | 1 · Proposal | submitted on Brightspace |
 
@@ -27,6 +32,7 @@ data/
 docs/
   sample_tables.md   # output of sample_tables.py (the tables in the M2 report)
 sketches/            # Milestone 2 sketches
+milestone4/          # Milestone 4: website (index.html, js/views.js, js/app.js, css/), report README, screenshots
 milestone3/          # Milestone 3: D3 views (views.js), local page (index.html), Observable cells, write-up
 milestones/          # frozen copies of earlier milestone READMEs
 ```
@@ -88,33 +94,8 @@ The OurAirports coordinate join from Milestone 1 has been dropped: the descoped 
 
 ## AI use
 
-**Tools.** Claude (Anthropic), the Claude Opus model, used through the Claude desktop app (Cowork mode). No other
-AI tools were used for this milestone.
+> **[TEAM TO COMPLETE before submission. Replace this block with the team's Milestone 4 AI-use statement, the same one used in `milestone4/README.md` and on the website.]**
+>
+> The statement should list the models and tools used, where AI was used (code, writing, debugging, data, design, testing; name the files), and how much of each part was AI-generated versus written or changed by the team.
 
-**Where we used AI.**
-1. *Debugging and recommendations.* We wrote the D3 view code ourselves from our Milestone 2 sketch specifications:
-   - `milestone3/views.js`
-   - the local preview page `milestone3/index.html`
-   - the notebook build script, and the Observable cell file it produces.
-
-   We used Claude as a debugging and review aid: we pasted error messages and code snippets to help find bugs,
-   asked for suggestions when labels overlapped or encodings were unclear, and asked about D3 APIs and
-   good practice (scales, transitions, handling missing data). We decided which suggestions to use and
-   wrote or adapted the code ourselves.
-2. *Earlier milestones.* We used AI to brainstorm project ideas, review the proposal and the instructor feedback,
-   check FAA definitions, draft parts of the data pipeline and report text, debug code, and draft README sections.
-
-**What is our own work.**
-- The project question and the analysis decisions: denominators, the damaging-strike definition, handling of
-  missing data, descoping.
-- The data pipeline design and its outputs.
-- The D3 implementation of all views.
-- The written descriptions in this write-up.
-- The choice of views and interactions.
-- Testing and verification of the visualizations.
-
-In this milestone we wrote the D3 code, and Claude helped with debugging, code review and
-design recommendations. The implementation, testing and decisions were ours.
-
-**Verification.** Every figure quoted here can be reproduced from the CSVs in `data/processed/`, which are produced
-by `pipeline/build.py` from the FAA download.
+The Milestone 3 statement is kept in [`milestone3/README.md`](milestone3/README.md).
