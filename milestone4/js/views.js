@@ -39,7 +39,7 @@ function heading(svg, t, sub) {
 }
 function tip(sel, f) { sel.append("title").text(f); }
 const rateTip = d => `${num(d.n_reports)} reports · ${num(d.n_damage_coded)} damage-coded (${pct0(d.pct_damage_coded)})\n` +
-  `${num(d.n_damaging)} with FAA-recorded damage → damage rate ${pct(d.damage_rate)} (95% CI ${pct(d.ci95_lo)}–${pct(d.ci95_hi)})`;
+  `Damaging strikes: ${pct(d.damage_rate)} of damage-coded reports (${num(d.n_damaging)} of ${num(d.n_damage_coded)}; 95% CI ${pct(d.ci95_lo)}–${pct(d.ci95_hi)})`;
 const W = w => Math.max(w, 820);   // draw at a readable size; the SVG scales down on narrow screens
 
 // ------------------------------------------------------------------ View B · Q1
@@ -195,10 +195,10 @@ function viewA(species, family, {width = 900, level = "Species", facet = false, 
         .attr("x", d => /small|size not|bat/.test(UNK_LABEL(d)) ? 9 : -9).attr("y", d => /size not/.test(UNK_LABEL(d)) ? -7 : /small/.test(UNK_LABEL(d)) ? 11 : -8)
         .attr("text-anchor", d => /small|size not|bat/.test(UNK_LABEL(d)) ? "start" : "end").text(UNK_LABEL))
       .call(tip, d => `${d.species_label} (not ranked)\n` + rateTip(d));
-    g.append("text").attr("x", pw / 2).attr("y", H - 10).attr("text-anchor", "middle").text("Reported strikes, 1990–2026 (log scale)");
+    g.append("text").attr("x", pw / 2).attr("y", H - 10).attr("text-anchor", "middle").text("Total reported strikes, 1990–2026 (log scale)");
   });
   svg.append("text").attr("x", 14).attr("y", (m.t + H - m.b) / 2).attr("text-anchor", "middle")
-    .attr("transform", `rotate(-90,14,${(m.t + H - m.b) / 2})`).text("Damage rate (FAA-recorded damage ÷ damage-coded)");
+    .attr("transform", `rotate(-90,14,${(m.t + H - m.b) / 2})`).text("Damaging strikes (% of damage-coded reports)");
   return svg.node();
 }
 

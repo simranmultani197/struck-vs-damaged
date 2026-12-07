@@ -14,7 +14,7 @@
 <header class="hero"><div class="wrap">
   <h1>Struck vs. Damaged</h1>
   <p>What gets hit most is not what damages aircraft. An interactive look at 357,987 wildlife strike reports filed with the FAA, 1990–2026.</p>
-  <p class="meta">Team 10 · Flight Risk · Simranjeet Singh (xs2797) · Astha Vairat (aav7237) · CS-GY 6313 Information Visualization, NYU Tandon, Fall 2026 · Milestone 4</p>
+  <p class="meta">Team 10 · Flight Risk · Simranjeet Singh (xs2797) · Astha Vairat (aav7237) · CS-GY 6313 Information Visualization, NYU Tandon, Fall 2026 · Final project</p>
 </div></header>
 
 <nav class="toc" aria-label="Sections"><div class="wrap">
@@ -30,7 +30,7 @@
   <div class="kicker">Introduction</div>
   <h2>Frequency is not severity</h2>
   <p class="lead">Wildlife strikes are a growing aviation hazard, and the number reported each year is at a record high. Airports have limited budgets for wildlife control, so knowing <em>which animals are hit most often</em> is less useful than knowing <em>which strikes actually damage aircraft</em>. Using every report in the FAA National Wildlife Strike Database, we show that these two rankings are almost unrelated, then break the gap down by aircraft part, flight phase and height, season and time of day, and airport, and finally ask where damaging strikes concentrate.</p>
-  <p><b>How to use this page.</b> Hover any bar, dot or cell for exact counts, denominators and 95% intervals. Underlined <span class="ref" data-chart="chartB" data-sel=".ref-bars">references like this</span> highlight the part of the chart a number comes from. The charts are <b>linked</b>: click a species in Q2–Q3, a phase in Q5 or a month in Q6, and the synthesis chart (Q8) and species charts filter to match. The active filter is shown in a yellow bar at the top.</p>
+  <p><b>How to use this page.</b> Hover any bar, dot or cell for exact counts, denominators and 95% intervals. Each question starts with its <b>answer</b>; open <i>“What the chart shows”</i> under a chart for the numbers behind it. Underlined <span class="ref" data-chart="chartB" data-sel=".ref-bars">references like this</span> highlight the part of the chart a number comes from. The charts are <b>linked</b>: click a species in Q2–Q3, a phase in Q5 or a month in Q6, and the synthesis chart (Q8) and species charts filter to match. The active filter is shown in a yellow bar at the top.</p>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
@@ -59,31 +59,30 @@
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
-<section id="q1">
-  <div class="kicker">Q1 · Reporting history</div>
-  <h2>More strikes reported, fewer that damage</h2>
+<section id="q1" class="qsec">
+  <header class="qhead"><span class="qnum" aria-hidden="true">Q1</span><div><div class="kicker">Reporting history</div><h2>More strikes reported, fewer that damage</h2></div></header>
   <p class="q">How many wildlife strikes are reported each year, and how has that changed from 1990 to 2025?</p>
+  <div class="answer"><h3>Answer</h3><p>Reported strikes have grown more than tenfold since 1990, but the share that damages aircraft has fallen by about three-quarters. The growth reflects more complete reporting of minor strikes, not more dangerous strikes.</p></div>
   <div class="controls" role="group" aria-label="Q1 controls">
     <label><input type="radio" name="bmode" value="count" checked> Counts</label>
     <label><input type="radio" name="bmode" value="share"> Share of each year's reports</label>
   </div>
   <div class="chart" id="chartB"></div>
-  <div class="explain">
-    <div><h3>What it shows</h3><ul>
+  <details class="evidence"><summary>What the chart shows: the 4 findings behind this answer</summary>
+    <ul>
       <li><span class="ref" data-chart="chartB" data-sel=".ref-bars">Reports rose 11.5×</span> (① bars), from 2,120 in 1990 to 24,457 in 2025, with a dip in 2020 when air traffic fell.</li>
       <li><span class="ref" data-chart="chartB" data-sel=".ref-rate">The damage rate fell</span> (② red line) from 21.8% to 5.6%; on the FAA's all-reports convention (<span class="ref" data-chart="chartB" data-sel=".ref-faa">dashed line</span>) from 17.5% to 3.7%.</li>
       <li><span class="ref" data-chart="chartB" data-sel=".ref-not_coded">The hatched “not coded” share grew</span>: damage was coded for 80% of reports in 1990 but 51% in 2020 and 66% in 2025.</li>
       <li>2026 is drawn with a dashed outline and a hollow rate point because the year is incomplete.</li>
-    </ul></div>
-    <div class="answer"><h3>Answer</h3><p>Reported strikes have grown more than tenfold since 1990, but the share that damages aircraft has fallen by about three-quarters. The growth reflects more complete reporting of minor strikes, not more dangerous strikes.</p></div>
-  </div>
+    </ul>
+  </details>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
-<section id="q2">
-  <div class="kicker">Q2–Q3 · Species (main view)</div>
-  <h2>What gets hit most is not what does damage</h2>
+<section id="q2" class="qsec">
+  <header class="qhead"><span class="qnum" aria-hidden="true">Q2–3</span><div><div class="kicker">Species (main view)</div><h2>What gets hit most is not what does damage</h2></div></header>
   <p class="q">Which species are struck most often, which most often damage the aircraft when struck, and how different are the two rankings? Does the species mix differ across FAA regions?</p>
+  <div class="answer"><h3>Answer</h3><p>The most frequently struck species are small birds that rarely cause damage; the species most likely to damage aircraft (deer, geese, vultures) are struck far less often. Among species with enough data, the two rankings are essentially unrelated, so mitigation based on strike counts alone would target the wrong animals.</p></div>
   <div class="controls" role="group" aria-label="Q2–Q3 controls">
     <label>Level <select id="alevel"><option>Species</option><option>Family</option></select></label>
     <label><input type="checkbox" id="afacet"> Facet by size</label>
@@ -100,105 +99,100 @@
   <div class="two"><div class="chart" id="chartASlope"></div>
     <div><div class="controls"><label>FAA region <select id="aregion"></select></label><span class="hint">AAL Alaska · ACE Central · AEA Eastern · AGL Great Lakes · ANE New England · ANM Northwest Mountain · ASO Southern · ASW Southwest · AWP Western-Pacific · FGN foreign</span></div>
     <div class="chart" id="chartARegion"></div></div></div>
-  <div class="explain">
-    <div><h3>What it shows</h3><ul>
+  <details class="evidence"><summary>What the chart shows: the 5 findings behind this answer</summary>
+    <ul>
       <li>Each of the 236 species with at least 30 damage-coded reports is one mark. Shape and color show the size most often reported for that species, not the size of an individual animal.</li>
       <li><span class="ref" data-chart="chartA" data-sel="path">The two rankings are unrelated</span> (Spearman ρ = 0.00): mourning dove (18,788 reports, 5.7% damaging) and barn swallow (12,233; 0.8%) sit bottom right; white-tailed deer (1,404; 86.4%), black vulture (69.8%) and Canada goose (55.1%) sit high.</li>
       <li>In the <span class="ref" data-chart="chartASlope" data-sel="line">re-ranking chart</span>, only Canada goose (#13) and red-tailed hawk (#45) of the 15 most-struck species rank in the top 50 by damage rate; barn swallow falls to #201.</li>
       <li>Hollow rings are birds reported only as “unknown”; unknown medium (12.7%) and large (38.9%) birds carry many damaging strikes with no species attached.</li>
       <li>By region, waterfowl are 12.2% of Alaskan reports but under 1% in the Southern and Southwest regions, while their damage rate stays 33–62% everywhere.</li>
-    </ul></div>
-    <div class="answer"><h3>Answer</h3><p>The most frequently struck species are small birds that rarely cause damage; the species most likely to damage aircraft (deer, geese, vultures) are struck far less often. Among species with enough data, the two rankings are essentially unrelated, so mitigation based on strike counts alone would target the wrong animals.</p></div>
-  </div>
+    </ul>
+  </details>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
-<section id="q4">
-  <div class="kicker">Q4 · Aircraft parts</div>
-  <h2>Where on the aircraft strikes do damage</h2>
+<section id="q4" class="qsec">
+  <header class="qhead"><span class="qnum" aria-hidden="true">Q4</span><div><div class="kicker">Aircraft parts</div><h2>Where on the aircraft strikes do damage</h2></div></header>
   <p class="q">Which aircraft components are struck most often, and which strikes most often damage that component?</p>
+  <div class="answer"><h3>Answer</h3><p>The parts hit most often (wings, windshield, nose) are rarely damaged, while engine and tail strikes are less common but far more likely to cause damage. The frequency–severity split repeats on the aircraft itself.</p></div>
   <div class="controls" role="group" aria-label="Q4 controls">
     <label>Sort both panels by <select id="c1sort"><option value="n_struck">number of reports where the part was struck</option><option value="component_damage_rate">% of those reports where the part was damaged</option></select></label>
     <span class="hint">“Damaged” here means the FAA report's damage flag for that specific part (e.g. <code>DAM_ENG1</code>), not just that a strike was reported.</span>
   </div>
   <div class="chart" id="chartC1"></div>
-  <div class="explain">
-    <div><h3>What it shows</h3><ul>
+  <details class="evidence"><summary>What the chart shows: the 4 findings behind this answer</summary>
+    <ul>
       <li><span class="ref" data-chart="chartC1" data-sel="rect">Most struck</span>: wing/rotor, windshield and nose (41,000–45,000 reports each), yet <span class="ref" data-chart="chartC1" data-sel="path">damaged</span> in only 3.7–14.9% of those strikes.</li>
       <li>Engines are struck less often (30,130) but damaged 19.8% of the time; the tail 28.9%.</li>
       <li>Lights show 63.9%, probably because a light strike is mostly reported when the light breaks.</li>
       <li>One report can flag several parts, so the bars overlap and do not sum to all reports; 109,403 reports flag no part.</li>
-    </ul></div>
-    <div class="answer"><h3>Answer</h3><p>The parts hit most often (wings, windshield, nose) are rarely damaged, while engine and tail strikes are less common but far more likely to cause damage. The frequency–severity split repeats on the aircraft itself.</p></div>
-  </div>
+    </ul>
+  </details>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
-<section id="q5">
-  <div class="kicker">Q5 · Phase of flight and height</div>
-  <h2>Fewer strikes up high, but more of them do damage</h2>
+<section id="q5" class="qsec">
+  <header class="qhead"><span class="qnum" aria-hidden="true">Q5</span><div><div class="kicker">Phase of flight and height</div><h2>Fewer strikes up high, but more of them do damage</h2></div></header>
   <p class="q">In which phase of flight and at what height do strikes occur, and how does the damage rate change across them?</p>
+  <div class="answer"><h3>Answer</h3><p>Most strikes happen close to the ground on approach and landing, but those are the least damaging. Strikes higher up (climb, en route, above 500 ft) are rarer and two to three times as likely to damage the aircraft.</p></div>
   <div class="controls" role="group" aria-label="Q5 controls">
     <label>Height profile for <select id="c2group"><option>Departure</option><option>Arrival</option><option>En route</option><option>Local</option></select></label>
     <span class="hint">Click a phase bar in ① to filter the synthesis chart (Q8) by its phase group.</span>
   </div>
   <div class="chart" id="chartC2"></div>
-  <div class="explain">
-    <div><h3>What it shows</h3><ul>
+  <details class="evidence"><summary>What the chart shows: the 3 findings behind this answer</summary>
+    <ul>
       <li>Approach has by far the most reports (91,534) but a 9.0% damage rate; en route strikes are rare (6,457) but damaging 30.3% of the time. Climb (16.0%) is worse than the take-off run (9.5%).</li>
       <li>On departure the rate climbs from 9.5% on the ground to 23.8% at 501–1,500 ft; on arrival from 6.1% to about 11–12% above 500 ft.</li>
       <li>The hatched “Not reported” phase is the largest row (141,726 reports) and only 28% of it is damage-coded, so it is shown with its coded share and kept out of comparisons.</li>
-    </ul></div>
-    <div class="answer"><h3>Answer</h3><p>Most strikes happen close to the ground on approach and landing, but those are the least damaging. Strikes higher up (climb, en route, above 500 ft) are rarer and two to three times as likely to damage the aircraft.</p></div>
-  </div>
+    </ul>
+  </details>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
-<section id="q6">
-  <div class="kicker">Q6 · Season and time of day</div>
-  <h2>Strikes peak in summer; damage peaks in winter</h2>
+<section id="q6" class="qsec">
+  <header class="qhead"><span class="qnum" aria-hidden="true">Q6</span><div><div class="kicker">Season and time of day</div><h2>Strikes peak in summer; damage peaks in winter</h2></div></header>
   <p class="q">What is the seasonal and time-of-day signature of strikes, and does it line up with migration?</p>
+  <div class="answer"><h3>Answer</h3><p>The summer peak in strikes coincides with the lowest damage rates, and the winter low in strikes with the highest. Fall migration raises severity toward November. The pattern fits a seasonal shift toward larger birds such as waterfowl.</p></div>
   <div class="controls" role="group" aria-label="Q6 controls">
     <label>Heatmap colour shows <select id="c3metric"><option value="damage_rate">damage rate</option><option value="n_reports">number of reports</option></select></label>
     <span class="hint">Click a month bar to filter the synthesis chart (Q8) by that season.</span>
   </div>
   <div class="chart" id="chartC3"></div>
-  <div class="explain">
-    <div><h3>What it shows</h3><ul>
+  <details class="evidence"><summary>What the chart shows: the 4 findings behind this answer</summary>
+    <ul>
       <li><span class="ref" data-chart="chartC3" data-sel=".ref-monthbars">Reports peak July–September</span> (46,000–49,000 a month), exactly when <span class="ref" data-chart="chartC3" data-sel=".ref-monthrate">the damage rate is lowest</span> (6–8%); it peaks December–March (16–17%).</li>
       <li>Fall migration shows severity rising toward November (15%).</li>
       <li>In the <span class="ref" data-chart="chartC3" data-sel=".ref-heat">heatmap</span>, winter nights stand out: December night strikes are damaging 24.5% of the time, January nights 20.8%.</li>
       <li>Linked check: filtering Q8 to <b>Winter</b> shows waterfowl causing 35% of attributable damaging strikes, against raptors and vultures leading in <b>Summer</b> (25%), consistent with a change in which animals are struck. This is evidence for the species-mix explanation, not proof of it.</li>
-    </ul></div>
-    <div class="answer"><h3>Answer</h3><p>The summer peak in strikes coincides with the lowest damage rates, and the winter low in strikes with the highest. Fall migration raises severity toward November. The pattern fits a seasonal shift toward larger birds such as waterfowl.</p></div>
-  </div>
+    </ul>
+  </details>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
-<section id="q7">
-  <div class="kicker">Q7 · Airports (optional)</div>
-  <h2>What airport counts actually measure</h2>
+<section id="q7" class="qsec">
+  <header class="qhead"><span class="qnum" aria-hidden="true">Q7</span><div><div class="kicker">Airports (optional)</div><h2>What airport counts actually measure</h2></div></header>
   <p class="q">Which airports have the most reports, and how much of that reflects reporting practice rather than hazard?</p>
+  <div class="answer"><h3>Answer</h3><p>Raw airport counts mostly measure how thoroughly an airport reports, not how hazardous it is. A fair ranking needs strikes per flight; that requires an FAA operations (ATADS) join over the same years, which is not done, so this view stays descriptive.</p></div>
   <div class="controls" role="group" aria-label="Q7 controls">
     <label>Sort by <select id="dsort"><option value="n_reports">reports</option><option value="pct_damage_coded">% damage-coded</option><option value="damage_rate">damage rate</option></select></label>
     <span class="hint">All three measures are drawn in every row, so any sort can be read without hovering.</span>
   </div>
   <div class="chart" id="chartD"></div>
-  <div class="explain">
-    <div><h3>What it shows</h3><ul>
+  <details class="evidence"><summary>What the chart shows: the 3 findings behind this answer</summary>
+    <ul>
       <li>Denver has the most reports (12,030) but only 43% are damage-coded; coding completeness ranges from 26% (Teterboro) to 87% (Sacramento).</li>
       <li>Damage rates range from about 4% (Nashville) to 18% (Teterboro, from only 620 coded reports).</li>
       <li>48,465 reports (13.5%) have no airport.</li>
-    </ul></div>
-    <div class="answer"><h3>Answer</h3><p>Raw airport counts mostly measure how thoroughly an airport reports, not how hazardous it is. A fair ranking needs strikes per flight; that requires an FAA operations (ATADS) join over the same years, which is not done, so this view stays descriptive.</p></div>
-  </div>
+    </ul>
+  </details>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
-<section id="q8">
-  <div class="kicker">Q8 · Synthesis</div>
-  <h2>Where reported damaging strikes concentrate</h2>
+<section id="q8" class="qsec">
+  <header class="qhead"><span class="qnum" aria-hidden="true">Q8</span><div><div class="kicker">Synthesis</div><h2>Where reported damaging strikes concentrate</h2></div></header>
   <p class="q">Taken together, which combinations of species group, season and flight phase account for the largest share of reported damaging strikes?</p>
+  <div class="answer"><h3>Answer</h3><p>Damaging strikes are spread thinly: no single combination exceeds 3% of the total. The largest concentrations are waterfowl and raptors on arrival, especially in fall and winter. Nearly half of damaging strikes cannot be attributed, which limits how specific any recommendation can be.</p></div>
   <div class="controls" role="group" aria-label="Q8 controls">
     <label>Species group <select id="egroup"></select></label>
     <label>Season <select id="eseason"><option>All</option><option>Winter</option><option>Spring</option><option>Summer</option><option>Fall</option></select></label>
@@ -206,15 +200,14 @@
     <span class="hint">These filters are shared with Q2–Q3, Q5 and Q6. When a filter is active, shares and the cumulative total are recomputed inside the filtered population.</span>
   </div>
   <div class="chart" id="chartE"></div>
-  <div class="explain">
-    <div><h3>What it shows</h3><ul>
+  <details class="evidence"><summary>What the chart shows: the 4 findings behind this answer</summary>
+    <ul>
       <li>Unfiltered, waterfowl on arrival lead in fall, winter and spring; raptors and vultures appear in almost every season at lower damage rates (17–37%).</li>
       <li>Arrival cells account for 28.7% of all damaging strikes and departure cells 20.3%; the top 15 cells hold only 23.4%.</li>
       <li>The largest block, 46.3%, has no species or no phase reported, so any filtered view describes only the attributable half.</li>
       <li>Filtered to waterfowl, 59% of their damaging strikes happen on arrival and 31% on departure.</li>
-    </ul></div>
-    <div class="answer"><h3>Answer</h3><p>Damaging strikes are spread thinly: no single combination exceeds 3% of the total. The largest concentrations are waterfowl and raptors on arrival, especially in fall and winter. Nearly half of damaging strikes cannot be attributed, which limits how specific any recommendation can be.</p></div>
-  </div>
+    </ul>
+  </details>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
