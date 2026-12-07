@@ -120,16 +120,16 @@ No single combination exceeds 3% of damaging strikes; the top 15 cells hold 23.4
 | Part of the project | Human-made | AI-generated / AI-aided |
 | --- | --- | --- |
 | Project question, domain questions, analysis decisions (denominators, damaging-strike definition, missing-data handling, descoping) | Ours | AI used to brainstorm ideas and review the proposal (M1) |
-| Data pipeline (`pipeline/`) | Design, field choices and verification ours | Claude helped draft parts of the code and debug it (M2) |
+| Data pipeline (`pipeline/`) | Design, field choices and verification ours; we reviewed and tested all code | Claude helped write parts of the code and debug it (M2) |
 | Milestone 2 sketches and README | Sketch specifications ours | AI helped draft README sections and debug notebook code |
-| D3 views, Milestone 3 and 4 (`milestone3/views.js`, `milestone4/js/*`, `milestone4/index.html`, `css/`) | Written by us | Claude used as a debugging and review aid (error messages, linked-filter logic, label overlap, responsive layout, accessibility, D3 APIs); we chose and adapted suggestions |
+| D3 views, Milestone 3 and 4 (`milestone3/views.js`, `milestone4/js/*`, `milestone4/index.html`, `css/`) | View designs, encodings and interactions ours; we reviewed, adapted and tested all code | Claude helped write parts of the code and was used for debugging and review (error messages, linked-filter logic, label overlap, responsive layout, accessibility, D3 APIs); we decided what to use, adapted it and tested it |
 | Milestone reports and website text | Questions, findings and answers ours; every number checked against `data/processed/` | Claude proofread and suggested clearer wording |
 | Screenshots and multi-width testing | Reviewed by us | Claude helped script the screenshot capture and width checks |
 | **Final poster** (`final/poster/index.html` / `final/poster*.pdf`) | Charts (captures of our D3 site), findings and numbers are ours; text and recommendations reviewed and edited by us | Poster text (condensed from our report), conclusions/recommendations wording, layout, print-resolution chart capture and CMYK conversion by Claude, using the open-source posterskill template (github.com/ethanweber/posterskill). The poster footer carries a short AI disclosure pointing to this statement and the README |
 | **This final write-up** (`final/report.md` / `.pdf`) | Content drawn from our Milestone 4 report; reviewed by us | Compiled and condensed by Claude, including the conclusions/recommendations wording, the links section and a check that every link resolves |
 | **Final README updates** (milestone tags, links, this disclosure) | Reviewed by us | Drafted by Claude |
 
-**Purpose and nature of use.** We used AI as an assistant for debugging, code review, design and accessibility suggestions, proofreading, test/screenshot scripting, and — for the final milestone — for assembling the poster, this summary and README documentation from work we had already done. AI did not choose our questions, make analysis decisions or produce the findings; every figure quoted here is reproducible from `data/processed/` via `pipeline/build.py`.
+**Purpose and nature of use.** We used AI as an assistant for writing parts of the code (data pipeline and D3 views), debugging, code review, design and accessibility suggestions, proofreading, test/screenshot scripting, and — for the final milestone — for assembling the poster, this summary and README documentation from work we had already done. AI did not choose our questions, make analysis decisions or produce the findings; every figure quoted here is reproducible from `data/processed/` via `pipeline/build.py`.
 
 ## 6. Links
 
