@@ -3,14 +3,17 @@ body { font: 10.5pt/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-seri
 header#title-block-header { border-bottom: 3px solid #1f5a96; margin-bottom: 10px; }
 h1.title { color: #1f5a96; font-size: 22pt; margin: 0; }
 p.subtitle { color: #5a6470; font-size: 12pt; margin: 2px 0 8px; }
-h2 { color: #1f5a96; font-size: 14pt; margin: 18px 0 6px; border-bottom: 1px solid #e3e6ea; padding-bottom: 2px; }
+h2 { color: #1f5a96; font-size: 14pt; margin: 18px 0 6px; border-bottom: 1px solid #e3e6ea; padding-bottom: 2px; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 14px 0 4px; break-after: avoid; }
-table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6px 0; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6px 0; break-inside: auto; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
 th, td { border: 1px solid #d9dde2; padding: 3px 6px; vertical-align: top; text-align: left; }
 th { background: #f5f7fa; }
 figure { margin: 6px 0; break-inside: avoid; text-align: center; }
 figure img { max-width: 88%; max-height: 3.4in; border: 1px solid #e3e6ea; border-radius: 4px; }
 figcaption { font-size: 8.5pt; color: #5a6470; }
+figure img.poster { max-width: 100%; max-height: none; }
 blockquote { background: #fff7e0; border-left: 4px solid #f5b700; margin: 8px 0; padding: 4px 10px; }
 a { color: #1f5a96; word-break: break-all; }
 code { font-size: 90%; }

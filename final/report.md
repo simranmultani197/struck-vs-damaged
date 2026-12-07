@@ -4,16 +4,11 @@ subtitle: "What gets hit most is not what damages aircraft: 357,987 FAA wildlife
 ---
 
 **Team 10 (Flight Risk):** Simranjeet Singh (xs2797) · Astha Vairat (aav7237)\
-**Course:** CS-GY 6313 Information Visualization, NYU Tandon, Fall 2026 · Final milestone
+**Course:** CS-GY 6313 Information Visualization, NYU Tandon, Fall 2026 · Final milestone, December 2026
 
-| Deliverable | Link |
-| --- | --- |
-| GitHub repository | <https://github.com/simranmultani197/struck-vs-damaged> |
-| Final visualizations (interactive website, primary interface) | <https://simranmultani197.github.io/struck-vs-damaged/milestone4/> |
-| Poster, 36 × 24 in (PDF) | <https://github.com/simranmultani197/struck-vs-damaged/blob/main/final/poster.pdf> (print copy, CMYK 300 DPI: `final/poster_print_cmyk_300dpi.pdf`) |
-| Full Milestone 4 report | <https://github.com/simranmultani197/struck-vs-damaged/blob/main/milestone4/README.md> |
-| Code: data pipeline / visualizations | [`pipeline/`](https://github.com/simranmultani197/struck-vs-damaged/tree/main/pipeline) · [`milestone4/js/`](https://github.com/simranmultani197/struck-vs-damaged/tree/main/milestone4/js) |
-| Earlier milestones | Tags `milestone-2`, `milestone-3`, `milestone-4`; Observable notebooks <https://observablehq.com/@simranjeet-singh/strikes-vs-damage> (M2) and <https://observablehq.com/d/459b21075dde1498> (M3) |
+**Interactive visualizations:** <https://simranmultani197.github.io/struck-vs-damaged/milestone4/>\
+**Poster (36 × 24 in, PDF):** <https://github.com/simranmultani197/struck-vs-damaged/blob/main/final/poster.pdf>\
+**GitHub repository:** <https://github.com/simranmultani197/struck-vs-damaged> — all links are listed in section 6.
 
 > **AI-use notice.** This write-up, the poster and parts of the repository were produced with AI assistance. See section 5.
 
@@ -99,12 +94,21 @@ Denver has the most reports (12,030) but only 43% are damage-coded; coding compl
 No single combination exceeds 3% of damaging strikes; the top 15 cells hold 23.4%. Waterfowl on arrival lead in fall, winter and spring, followed by raptors on arrival. 46.3% of damaging strikes lack a species or phase and cannot be attributed. Filtered to waterfowl, 59% of their damaging strikes happen on arrival.
 **Answer:** the largest concentrations are waterfowl and raptors on arrival in fall and winter, but damage is spread thinly and nearly half of it cannot be attributed — which limits how specific any mitigation recommendation can be.
 
-**Overall.** Prioritize wildlife hazards by damage rate, not strike count: large birds and mammals, engine and tail strikes, strikes above 500 ft and winter months carry the damage. Missing damage, species and phase codes are the main limit on precision, so every view shows them.
+### Conclusions and recommendations
+
+**Conclusions.** How often a species is struck tells us almost nothing about how often it damages aircraft (ρ = 0.00). Large birds and mammals, strikes above 500 ft, winter months, and engine and tail hits carry the damage. Raw airport counts mostly measure reporting effort. Missing damage, species and phase codes are the main limit on precision, so every view shows them.
+
+**Recommendations** (also on the poster):
+
+1. Rank wildlife hazards by **damage rate**, not strike count: deer, geese, vultures and hawks before small songbirds.
+2. Focus mitigation on **arrivals in fall and winter** and on climb-out above 500 ft.
+3. Make **damage level, species and phase** required report fields: 35% of reports lack damage coding and 46% of damaging strikes cannot be attributed.
+4. Compare airports by **strikes per flight** (FAA ATADS operations), not raw counts.
 
 ## 4. Workload breakdown
 
 | Member | Contributions |
-| --- | --- |
+| ---- | -------------------- |
 | **Simranjeet Singh** | FAA Access-database reader and data pipeline (`pipeline/`), processed tables and coverage/sensitivity checks; data-access documentation; Milestone 2 Observable Plot sketches; Milestone 4 views for Q1 (annual trend), Q4 (components) and Q5 (phase and height); linked-filter state and data loading (`milestone4/js/app.js`); report sections Definitions, Q1, Q4, Q5 and "What changed since Milestone 3"; final repository README, poster and this write-up. |
 | **Astha Vairat** | Milestone 3 D3 views, Observable notebook and write-up; Milestone 4 views for Q2–Q3 (species scatter, slope and region charts), Q6 (season and time of day), Q7 (airports) and Q8 (synthesis); website layout, styling and accessibility (`milestone4/index.html`, `milestone4/css/style.css`); report sections Introduction, Q2–Q3, Q6, Q7, Q8; repository milestone organisation. |
 | **Both** | Project question and scope; definitions and denominators; responses to instructor feedback; review and testing of all views at desktop, tablet and phone widths; AI-use statement; review of the final poster and write-up. |
@@ -122,7 +126,27 @@ No single combination exceeds 3% of damaging strikes; the top 15 cells hold 23.4
 | Milestone reports and website text | Questions, findings and answers ours; every number checked against `data/processed/` | Claude proofread and suggested clearer wording |
 | Screenshots and multi-width testing | Reviewed by us | Claude helped script the screenshot capture and width checks |
 | **Final poster** (`final/poster/index.html` / `final/poster*.pdf`) | Charts (captures of our D3 site), findings and numbers are ours; text and recommendations reviewed and edited by us | Poster text (condensed from our report), conclusions/recommendations wording, layout, print-resolution chart capture and CMYK conversion by Claude, using the open-source posterskill template (github.com/ethanweber/posterskill). The poster footer carries a short AI disclosure pointing to this statement and the README |
-| **This final write-up** (`final/report.md` / `.pdf`) | Content drawn from our Milestone 4 report; reviewed by us | Compiled and condensed by Claude |
+| **This final write-up** (`final/report.md` / `.pdf`) | Content drawn from our Milestone 4 report; reviewed by us | Compiled and condensed by Claude, including the conclusions/recommendations wording, the links section and a check that every link resolves |
 | **Final README updates** (milestone tags, links, this disclosure) | Reviewed by us | Drafted by Claude |
 
 **Purpose and nature of use.** We used AI as an assistant for debugging, code review, design and accessibility suggestions, proofreading, test/screenshot scripting, and — for the final milestone — for assembling the poster, this summary and README documentation from work we had already done. AI did not choose our questions, make analysis decisions or produce the findings; every figure quoted here is reproducible from `data/processed/` via `pipeline/build.py`.
+
+## 6. Links
+
+| Deliverable | Link |
+| -------- | ------------- |
+| GitHub repository (code, data, README with run instructions and AI disclosure) | <https://github.com/simranmultani197/struck-vs-damaged> |
+| Final visualizations: interactive website (primary interface) | <https://simranmultani197.github.io/struck-vs-damaged/milestone4/> |
+| Poster, 36 × 24 in, digital copy (PDF) | <https://github.com/simranmultani197/struck-vs-damaged/blob/main/final/poster.pdf> |
+| Poster, print copy (CMYK, 300 DPI) | <https://github.com/simranmultani197/struck-vs-damaged/blob/main/final/poster_print_cmyk_300dpi.pdf> |
+| Poster source (interactive layout editor) | <https://github.com/simranmultani197/struck-vs-damaged/tree/main/final/poster> |
+| This write-up (source) | <https://github.com/simranmultani197/struck-vs-damaged/blob/main/final/report.md> |
+| Full Milestone 4 report | <https://github.com/simranmultani197/struck-vs-damaged/blob/main/milestone4/README.md> |
+| Data pipeline code | <https://github.com/simranmultani197/struck-vs-damaged/tree/main/pipeline> (run steps: README, "How to run the data processing pipeline") |
+| Visualization code | <https://github.com/simranmultani197/struck-vs-damaged/tree/main/milestone4/js> |
+| Data source | FAA National Wildlife Strike Database, <https://wildlife.faa.gov/> (raw file too large for GitHub; processed tables are in `data/processed/`) |
+| Earlier milestones | Git tags `milestone-2` (`f18f658`), `milestone-3` (`7f146f4`), `milestone-4` (`cffe9e8`), `final`; Milestone 1 proposal <https://github.com/simranmultani197/struck-vs-damaged/blob/main/milestones/milestone1_proposal.pdf>; Observable notebooks <https://observablehq.com/@simranjeet-singh/strikes-vs-damage> (M2) and <https://observablehq.com/d/459b21075dde1498> (M3) |
+
+### Poster
+
+![Final poster (36 × 24 in): problem and motivation, six key visualizations with their findings, conclusions and recommendations, and the poster's AI disclosure in the footer.](poster_preview.jpg){.poster}

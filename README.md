@@ -12,6 +12,8 @@
 | Full Milestone 4 report (questions, views, answers, feedback changes) | [`milestone4/README.md`](milestone4/README.md) |
 | Final code version | git tag **`final`** on `main` |
 
+[![Poster preview](final/poster_preview.jpg)](final/poster.pdf)
+
 To rebuild the poster and write-up PDFs: `final/build.sh` (macOS; needs Google Chrome, pandoc and internet access). Chart images in `final/poster/` are captures of the Milestone 4 site at 4× pixel density (4032 px wide, ≈300 DPI at poster size).
 
 > **AI-use notice.** This repository was produced with AI assistance. See [AI disclosure](#ai-disclosure) below for the full statement.

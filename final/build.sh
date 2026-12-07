@@ -32,7 +32,10 @@ sips -m "/System/Library/ColorSync/Profiles/Generic CMYK Profile.icc" -s format 
 test -s "$TMP/poster_cmyk.tiff"
 sips -s format pdf "$TMP/poster_cmyk.tiff" --out "$PWD/poster_print_cmyk_300dpi.pdf" >/dev/null
 
-# 3. Summary write-up
+# 3. Poster preview image used in the write-up and README
+sips -s format jpeg -s formatOptions 85 -Z 2400 "$PWD/poster.pdf" --out "$PWD/poster_preview.jpg" >/dev/null
+
+# 4. Summary write-up
 pandoc report.md -s --embed-resources --resource-path=. -c report.css -o "$TMP/report.html"
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="$PWD/report.pdf" "file://$TMP/report.html"
