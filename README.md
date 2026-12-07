@@ -14,8 +14,6 @@
 
 [![Poster preview](final/poster_preview.jpg)](final/poster.pdf)
 
-To rebuild the poster and write-up PDFs: `final/build.sh` (macOS; needs Google Chrome, pandoc and internet access). Chart images in `final/poster/` are captures of the Milestone 4 site at 4× pixel density (4032 px wide, ≈300 DPI at poster size).
-
 > **AI-use notice.** This repository was produced with AI assistance. See [AI disclosure](#ai-disclosure) below for the full statement.
 
 Team 10 (Flight Risk): Simranjeet Singh (xs2797), Astha Vairat (aav7237). CS-GY 6313 Information Visualization, NYU Tandon, Fall 2026.
