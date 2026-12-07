@@ -7,7 +7,7 @@
 | Deliverable | Where |
 | --- | --- |
 | **Final visualizations (interactive website, primary interface)** | **<https://simranmultani197.github.io/struck-vs-damaged/milestone4/>** — no install. Source in [`milestone4/`](milestone4/). |
-| **Poster** (36 × 24 in, landscape) | Digital copy: [`final/poster.pdf`](final/poster.pdf) (vector). Print copy: [`final/poster_print_cmyk_300dpi.pdf`](final/poster_print_cmyk_300dpi.pdf) (CMYK, 300 DPI). Source: [`final/poster/index.html`](final/poster/index.html), an interactive layout editor built from the [posterskill](https://github.com/ethanweber/posterskill) template (serve the repo with `python3 -m http.server`, open `/final/poster/`; drag dividers, swap cards, A−/A+). The poster's AI disclosure is in its footer and in [AI disclosure](#ai-disclosure) below. |
+| **Poster** (36 × 24 in) | [`final/poster.pdf`](final/poster.pdf) |
 | **Final summary write-up** | [`final/report.pdf`](final/report.pdf) · source [`final/report.md`](final/report.md) |
 | Full Milestone 4 report (questions, views, answers, feedback changes) | [`milestone4/README.md`](milestone4/README.md) |
 | Final code version | git tag **`final`** on `main` |
