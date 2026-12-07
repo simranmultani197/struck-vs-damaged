@@ -2,7 +2,7 @@
   "columns": [
     {
       "id": "col1",
-      "widthMm": 420,
+      "widthMm": 240,
       "cards": [
         "tldr",
         "q1",
@@ -18,9 +18,8 @@
     },
     {
       "id": "col3",
-      "widthMm": 300,
+      "widthMm": 235,
       "cards": [
-        "q4",
         "q6",
         "q8",
         "concl"
@@ -28,6 +27,6 @@
     }
   ],
   "cardHeights": {},
-  "fontScale": 2.2,
+  "fontScale": 1.9,
   "logos": []
 }
