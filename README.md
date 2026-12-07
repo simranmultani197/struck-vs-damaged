@@ -8,7 +8,7 @@
 | --- | --- |
 | **Final visualizations (interactive website, primary interface)** | **<https://simranmultani197.github.io/struck-vs-damaged/milestone4/>** — no install. Source in [`milestone4/`](milestone4/). |
 | **Poster** (36 × 24 in) | [`final/poster.pdf`](final/poster.pdf) |
-| **Final summary write-up** | [`final/report.pdf`](final/report.pdf) · source [`final/report.md`](final/report.md) |
+| **Final summary write-up** | [`final/report.pdf`](final/report.pdf) |
 | Full Milestone 4 report (questions, views, answers, feedback changes) | [`milestone4/README.md`](milestone4/README.md) |
 | Final code version | git tag **`final`** on `main` |
 
