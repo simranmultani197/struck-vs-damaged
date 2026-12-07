@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Struck vs. Damaged · Poster · Team 10 (Flight Risk)</title>
+<style>
+  @page { size: 48in 36in; margin: 0; }
+  :root { --ink:#1d232a; --muted:#5a6470; --line:#d9dde2; --panel:#f5f7fa; --accent:#1f5a96; --damage:#d1495b; --hl:#f5b700; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 48in; height: 36in; overflow: hidden; font: 21pt/1.38 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; display: flex; flex-direction: column; }
+  header { background: linear-gradient(135deg, #0f2f4f, #1f5a96); color: #fff; padding: 0.55in 0.8in 0.45in; display: flex; justify-content: space-between; align-items: flex-end; gap: 1in; }
+  header h1 { margin: 0; font-size: 92pt; letter-spacing: -2px; line-height: 1; }
+  header .sub { font-size: 34pt; margin-top: 0.15in; opacity: .95; }
+  header .meta { text-align: right; font-size: 21pt; opacity: .9; line-height: 1.5; white-space: nowrap; }
+  header .meta b { font-size: 25pt; }
+  .grid { flex: 1; display: grid; grid-template-columns: 1fr 1.35fr 1fr 1fr; gap: 0.45in; padding: 0.45in 0.8in 0.35in; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 0.32in; min-height: 0; }
+  .card { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 0.22in 0.28in; }
+  .card.tint { background: var(--panel); }
+  h2 { font-size: 31pt; margin: 0 0 0.08in; color: var(--accent); letter-spacing: -.3px; }
+  h2 .qn { display: inline-block; background: var(--accent); color: #fff; border-radius: 8px; padding: 0 10px; margin-right: 8px; font-size: 25pt; vertical-align: 3px; }
+  .q { font-weight: 600; margin: 0 0 0.08in; }
+  p { margin: 0.05in 0; }
+  ul, ol { margin: 0.05in 0; padding-left: 0.35in; } li { margin: 0.03in 0; }
+  img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 8px; margin: 0.08in 0; }
+  .answer { background: #fff7e0; border-left: 8px solid var(--hl); border-radius: 8px; padding: 0.08in 0.16in; margin-top: 0.08in; }
+  .big { font-size: 26pt; }
+  .hero-stat { display: flex; gap: 0.25in; margin: 0.08in 0; }
+  .hero-stat div { flex: 1; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 0.08in 0.14in; }
+  .hero-stat b { display: block; font-size: 40pt; color: var(--accent); line-height: 1.1; }
+  .hero-stat b.dmg { color: var(--damage); }
+  .hero-stat span { font-size: 17pt; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 18pt; }
+  td, th { border-bottom: 1px solid var(--line); padding: 2px 6px; text-align: left; }
+  .small { font-size: 17pt; color: var(--muted); }
+  .key { border: 3px solid var(--damage); }
+  .key h2 { color: var(--damage); }
+  footer { padding: 0 0.8in 0.35in; font-size: 16pt; color: var(--muted); display: flex; justify-content: space-between; }
+  code { font-size: 90%; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Struck vs. Damaged</h1>
+    <div class="sub">What gets hit most is not what damages aircraft — 357,987 FAA wildlife strike reports, 1990–2026</div>
+  </div>
+  <div class="meta">
+    <b>Team 10 · Flight Risk</b><br>
+    Simranjeet Singh (xs2797) · Astha Vairat (aav7237)<br>
+    CS-GY 6313 Information Visualization · NYU Tandon · Fall 2026<br>
+    Interactive site: simranmultani197.github.io/struck-vs-damaged/milestone4/
+  </div>
+</header>
+
+<div class="grid">
+  <!-- Column 1: problem, data, definitions, questions -->
+  <div class="col">
+    <div class="card tint">
+      <h2>The problem</h2>
+      <p>Wildlife strikes are reported at record levels (24,457 in 2025). Airports have limited budgets for wildlife control, so the useful question is not <i>which animals are hit most</i> but <i>which strikes actually damage aircraft</i>.</p>
+      <p>We separate <b>frequency</b> (how often a species is struck) from <b>severity</b> (how likely a reported strike is to damage the aircraft), and break the gap down by aircraft part, flight phase and height, season and airport.</p>
+    </div>
+    <div class="card">
+      <h2>Data</h2>
+      <p>FAA National Wildlife Strike Database (wildlife.faa.gov), full Access export, refreshed Oct 2026: <b>357,987 reports × 103 columns</b>. Reporting is voluntary; every number is conditional on a report being filed.</p>
+      <p class="small">Pipeline: a pure-Python Access reader → <code>pipeline/build.py</code> (cleaning, derived fields, Wilson 95% intervals) → one CSV per view → D3 v7 website.</p>
+    </div>
+    <div class="card">
+      <h2>Three populations, kept apart</h2>
+      <table>
+        <tr><th>Term</th><th>Count</th></tr>
+        <tr><td><b>Reports</b> — every strike report</td><td>357,987</td></tr>
+        <tr><td><b>Damage-coded</b> — FAA damage level filled in</td><td>231,406 (64.6%)</td></tr>
+        <tr><td><b>Damaging</b> — level M, M?, S or D</td><td>22,290</td></tr>
+      </table>
+      <p><b>Damage rate</b> = damaging ÷ damage-coded, with a 95% Wilson interval. Uncoded reports are always shown (hatched), never dropped.</p>
+      <p class="small">Caveat: coding is not random — 94% complete on approach, 28% when phase is missing, lower for small birds. Intervals do not correct for that.</p>
+    </div>
+    <div class="card tint">
+      <h2>Domain questions</h2>
+      <ol class="big" style="font-size:20pt">
+        <li>How has the number of reported strikes changed, 1990–2025?</li>
+        <li>Which species are struck most, and how does that vary by region?</li>
+        <li>Which species most often damage aircraft — and how different is that ranking?</li>
+        <li>Which aircraft parts are struck, and which strikes damage them?</li>
+        <li>How do flight phase and height change the damage rate?</li>
+        <li>What is the seasonal and time-of-day signature?</li>
+        <li>Which airports report the most, and how much is reporting practice? <span class="small">(stretch)</span></li>
+        <li>Which species × season × phase combinations hold the most damaging strikes?</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Design choices</h2>
+      <ul style="font-size:19pt">
+        <li>Counts and rates side by side in every view, so frequency and severity are never merged.</li>
+        <li>Every rate carries its 95% interval; small samples (&lt;30 coded) are not ranked.</li>
+        <li>Uncoded data drawn hatched, with its coded share labelled.</li>
+        <li>Linked filters: clicking a species, phase or month filters the synthesis chart (Q8).</li>
+        <li>Numbers in the text highlight the chart mark they come from; keyboard-usable, tested at phone width.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Column 2: central finding -->
+  <div class="col">
+    <div class="card key">
+      <h2><span class="qn">Q2–Q3</span>Frequency and severity are unrelated</h2>
+      <div class="hero-stat">
+        <div><b>ρ = 0.00</b><span>Spearman correlation of the two rankings, 236 species with ≥30 damage-coded reports</span></div>
+        <div><b class="dmg">86.4%</b><span>white-tailed deer strikes that damage the aircraft (1,404 reports)</span></div>
+        <div><b>0.8%</b><span>barn swallow strikes that damage the aircraft (12,233 reports)</span></div>
+      </div>
+      <img src="../milestone4/screenshots/chartA.png" alt="Scatter plot of reported strikes (log scale) against damage rate for 236 species">
+      <img src="../milestone4/screenshots/chartASlope.png" alt="Slope chart re-ranking the 15 most-struck species by damage rate">
+      <img src="../milestone4/screenshots/chartARegion.png" alt="Species-group mix and damage rate for one FAA region compared with all regions">
+      <p>Of the 15 most-struck species only Canada goose (#13) and red-tailed hawk (#45) rank in the top 50 by damage rate. By region, waterfowl are 12.2% of Alaskan reports but under 1% in the South and Southwest, yet damage 33–62% of the time everywhere.</p>
+      <div class="answer big"><b>Answer.</b> The most-struck species are small birds that rarely cause damage; deer, geese and vultures are struck far less often but are the ones that damage aircraft. Mitigation based on strike counts would target the wrong animals.</div>
+    </div>
+  </div>
+
+  <!-- Column 3: Q1, Q4, Q5 -->
+  <div class="col">
+    <div class="card">
+      <h2><span class="qn">Q1</span>More reports, fewer of them damaging</h2>
+      <img src="../milestone4/screenshots/chartB.png" alt="Stacked bars of reports per year and damage rate line, 1990–2026">
+      <div class="answer">Reports rose 11.5× (2,120 → 24,457, 1990–2025) while the damage rate fell from 21.8% to 5.6%. The growth reflects fuller reporting of minor strikes, not more dangerous ones.</div>
+    </div>
+    <div class="card">
+      <h2><span class="qn">Q4</span>The part hit is rarely the part damaged</h2>
+      <img src="../milestone4/screenshots/chartC1.png" alt="Bars of strikes per aircraft part and percentage damaged">
+      <div class="answer">Wing/rotor, windshield and nose are struck most (41–45k each) but damaged in only 3.7–14.9%. Engines (19.8%) and tail (28.9%) are hit less but damaged far more.</div>
+    </div>
+    <div class="card">
+      <h2><span class="qn">Q5</span>Higher is rarer, and worse</h2>
+      <img src="../milestone4/screenshots/chartC2.png" alt="Strikes and damage rate by flight phase, with height profile">
+      <div class="answer">Approach has the most reports (91,534; 9.0% damaging). En route strikes are rare (6,457) but damaging 30.3% of the time; on departure the rate climbs from 9.5% on the ground to 23.8% at 501–1,500 ft.</div>
+    </div>
+  </div>
+
+  <!-- Column 4: Q6, Q8, Q7, conclusions, AI -->
+  <div class="col">
+    <div class="card">
+      <h2><span class="qn">Q6</span>Summer volume, winter damage</h2>
+      <img src="../milestone4/screenshots/chartC3.png" alt="Monthly strikes with damage rate, and month by time-of-day heatmap">
+      <div class="answer">Reports peak July–September (6–8% damaging); the damage rate peaks December–March (16–17%), up to 24.5% for December night strikes — consistent with a seasonal shift to larger birds such as waterfowl.</div>
+    </div>
+    <div class="card">
+      <h2><span class="qn">Q8</span>Damage is spread thin</h2>
+      <img src="../milestone4/screenshots/chartE.png" alt="Ranked bars of species group by season by phase combinations and their share of damaging strikes">
+      <div class="answer">No single combination exceeds 3% of damaging strikes; the top 15 hold 23.4%. Waterfowl and raptors on arrival in fall and winter lead. 46.3% of damaging strikes lack species or phase and cannot be attributed.</div>
+      <p class="small"><b>Q7 (stretch):</b> Denver reports the most strikes (12,030) but only 43% are damage-coded; coding ranges 26–87% by airport. Raw airport counts mostly measure reporting effort, so we make no hazard ranking.</p>
+    </div>
+    <div class="card tint">
+      <h2>Takeaways</h2>
+      <ul>
+        <li>Rank wildlife hazards by <b>damage rate</b>, not by strike count.</li>
+        <li>Large birds and mammals, engines and tails, higher altitudes and winter carry the damage.</li>
+        <li>Missing damage, species and phase codes limit how specific any recommendation can be — so we show them.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="font-size:24pt">AI disclosure</h2>
+      <p class="small">Both team members used Claude (Anthropic, Claude Opus models) via the Claude desktop app for debugging, code review, design suggestions, proofreading and screenshot/test scripting. The poster layout was generated with Claude from our Milestone 4 site, charts and report text, and reviewed by us. The questions, analysis decisions, pipeline design, D3 views and findings are our own. Full statement: repository README.</p>
+    </div>
+  </div>
+</div>
+<footer>
+  <span>Data: FAA National Wildlife Strike Database (wildlife.faa.gov), extract Oct 2026. 2026 is a partial year.</span>
+  <span>Code, data pipeline and report: github.com/simranmultani197/struck-vs-damaged</span>
+</footer>
+</body>
+</html>

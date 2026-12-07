@@ -2,9 +2,19 @@
 
 **What gets hit most is not what damages aircraft:** 357,987 FAA wildlife strike reports, 1990–2026.
 
-**▶ Primary interface (Milestone 4): <https://simranmultani197.github.io/struck-vs-damaged/milestone4/>** · report: [`milestone4/README.md`](milestone4/README.md)
+## Final deliverables
 
-> **AI-use notice.** This repository was produced with AI assistance. See [AI use](#ai-use) below for the full statement.
+| Deliverable | Where |
+| --- | --- |
+| **Final visualizations (interactive website, primary interface)** | **<https://simranmultani197.github.io/struck-vs-damaged/milestone4/>** — no install. Source in [`milestone4/`](milestone4/). |
+| **Poster** | [`final/poster.pdf`](final/poster.pdf) (48 × 36 in) · source [`final/poster.html`](final/poster.html) |
+| **Final summary write-up** | [`final/report.pdf`](final/report.pdf) · source [`final/report.md`](final/report.md) |
+| Full Milestone 4 report (questions, views, answers, feedback changes) | [`milestone4/README.md`](milestone4/README.md) |
+| Final code version | git tag **`final`** on `main` |
+
+To rebuild the poster and write-up PDFs: `final/build.sh` (needs Google Chrome and pandoc).
+
+> **AI-use notice.** This repository was produced with AI assistance. See [AI disclosure](#ai-disclosure) below for the full statement.
 
 Team 10 (Flight Risk): Simranjeet Singh (xs2797), Astha Vairat (aav7237). CS-GY 6313 Information Visualization, NYU Tandon, Fall 2026.
 
@@ -12,12 +22,15 @@ We separate how often a species is struck (frequency) from how likely a reported
 
 ## Milestones
 
-| Milestone | Where to look |
-| --- | --- |
-| **4 · Final visualizations (current)** | **Website (primary interface): <https://simranmultani197.github.io/struck-vs-damaged/milestone4/>**. Report: **[`milestone4/README.md`](milestone4/README.md)**. Source: `milestone4/`. To run locally: `python3 -m http.server 8000` from the repository root, then open <http://localhost:8000/milestone4/> |
-| 3 · First D3 draft | [`milestones/milestone3.md`](milestones/milestone3.md) (README snapshot), [`milestone3/README.md`](milestone3/README.md), notebook https://observablehq.com/d/459b21075dde1498 (kept as a record, not updated) |
-| 2 · Data analysis & sketches | [`milestones/milestone2.md`](milestones/milestone2.md) (README snapshot), `sketches/`, `docs/sample_tables.md`, M2 Observable sketch notebook below |
-| 1 · Proposal | submitted on Brightspace |
+Each milestone's code version is marked by a **git tag** (branch: `main` throughout). Check one out with `git checkout <tag>`, or browse it on GitHub at `https://github.com/simranmultani197/struck-vs-damaged/tree/<tag>`.
+
+| Milestone | Tag → commit | Report / where to look |
+| --- | --- | --- |
+| **Final** | `final` → the commit adding `final/` | [`final/report.pdf`](final/report.pdf), [`final/poster.pdf`](final/poster.pdf), website above |
+| **4 · Final visualizations** | `milestone-4` → `cffe9e8` (30 Nov 2026) | **Website: <https://simranmultani197.github.io/struck-vs-damaged/milestone4/>**. Report: **[`milestone4/README.md`](milestone4/README.md)**. Source: `milestone4/`. To run locally: `python3 -m http.server 8000` from the repository root, then open <http://localhost:8000/milestone4/> |
+| 3 · First D3 draft | `milestone-3` → `7f146f4` (16 Nov 2026) | [`milestones/milestone3.md`](milestones/milestone3.md) (README snapshot), [`milestone3/README.md`](milestone3/README.md), notebook https://observablehq.com/d/459b21075dde1498 (kept as a record, not updated) |
+| 2 · Data analysis & sketches | `milestone-2` → `f18f658` (2 Nov 2026) | [`milestones/milestone2.md`](milestones/milestone2.md) (README snapshot), `sketches/`, `docs/sample_tables.md`, M2 Observable sketch notebook below |
+| 1 · Proposal | — (no code) | [`milestones/milestone1_proposal.pdf`](milestones/milestone1_proposal.pdf) |
 
 ## Repository layout
 
@@ -32,12 +45,13 @@ data/
 docs/
   sample_tables.md   # output of sample_tables.py (the tables in the M2 report)
 sketches/            # Milestone 2 sketches
+final/               # final poster and summary write-up (HTML/Markdown sources, PDFs, build.sh)
 milestone4/          # Milestone 4: website (index.html, js/views.js, js/app.js, css/), report README, screenshots
 milestone3/          # Milestone 3: D3 views (views.js), local page (index.html), Observable cells, write-up
-milestones/          # frozen copies of earlier milestone READMEs
+milestones/          # frozen copies of earlier milestone READMEs + Milestone 1 proposal PDF
 ```
 
-## How to run
+## How to run the data processing pipeline
 
 Requires Python 3.9+ with pandas and numpy (`pip install -r requirements.txt`).
 
@@ -77,6 +91,8 @@ Every rate table has `n_reports`, `n_damage_coded`, `n_damaging`, `pct_damage_co
 
 ## Data access
 
+**Restricted / not in the repository.** The raw FAA database (`Public.accdb`, ~375 MB unzipped) is too large for GitHub, so it is **not committed**: download it from the FAA site below into `data/raw/`. ATADS airport operations must be exported by hand from the FAA ASPM site (no direct file link). All **processed** tables the visualizations use are committed in `data/processed/`, so the website and poster run without the raw data.
+
 | Dataset | Access | Used for |
 | --- | --- | --- |
 | FAA National Wildlife Strike Database | <https://wildlife.faa.gov/> → *Download* → full database (`Public.accdb`, ~375 MB, inside `database.zip`). Our extract was refreshed October 2026. Save to `data/raw/`. Field definitions: <https://wildlife.faa.gov/assets/fieldlist.pdf> (also `read_me.xls` in the download). | All views |
@@ -92,10 +108,22 @@ The OurAirports coordinate join from Milestone 1 has been dropped: the descoped 
 | <https://observablehq.com/@simranjeet-singh/strikes-vs-damage> | Milestone 2 sketches of Views A–E (Observable Plot), built from the sketch-sized CSVs in `observable/data/` (generated by `observable/make_sketch_data.py` from `data/processed/`) |
 | https://observablehq.com/d/459b21075dde1498 | Milestone 3 first D3 draft: every view with its controls, write-up and pinned D3 code (cells in `milestone3/observable/cells_notebook2.js`) |
 
-## AI use
+## AI disclosure
 
-**Tools.** Claude (Anthropic), the Claude Opus model, used through the Claude desktop app. No other AI tools were used.
+**Models and who used them.** Both team members — Simranjeet Singh and Astha Vairat — used **Claude (Anthropic), Claude Opus models**, through the Claude desktop app (Cowork and Code modes). No other AI tools or models were used.
 
-**Milestone 4.** We wrote the website code (`milestone4/js/views.js`, `milestone4/js/app.js`, `milestone4/index.html`, `milestone4/css/style.css`) ourselves. Claude was used as a debugging and review aid (error messages, linked-filter logic, label overlap, responsive layout, accessibility, D3 APIs), to proofread the report and site text, and to help script the screenshots and multi-width checks. We decided which suggestions to use and wrote or adapted the code ourselves. The project question, analysis decisions, pipeline design, D3 implementation, written answers and verification are our own work. Full statement: [`milestone4/README.md`](milestone4/README.md#ai-use-statement) and the [website](https://simranmultani197.github.io/struck-vs-damaged/milestone4/#ai).
+**What was AI-generated or AI-aided, and what was human-made.**
 
-The Milestone 3 statement is kept in [`milestone3/README.md`](milestone3/README.md#ai-use-statement).
+| Part of the project | Human-made | AI-generated / AI-aided |
+| --- | --- | --- |
+| Project question, domain questions, analysis decisions (denominators, damaging-strike definition, missing-data handling, descoping) | Ours | AI used to brainstorm ideas and review the proposal (M1) |
+| Data pipeline (`pipeline/`) | Design, field choices and verification ours | Claude helped draft parts of the code and debug it (M2) |
+| Milestone 2 sketches, notebook and README | Sketch specifications ours | AI helped draft README sections and debug code |
+| D3 views (`milestone3/views.js`, `milestone4/js/*`, `milestone4/index.html`, `milestone4/css/`) | Written by us | Claude used as a debugging and review aid (error messages, linked-filter logic, label overlap, responsive layout, accessibility, D3 APIs); we chose and adapted suggestions |
+| Milestone reports and website text | Questions, findings and answers ours; every number checked against `data/processed/` | Claude proofread and suggested clearer wording |
+| Screenshots and multi-width testing | Reviewed by us | Claude helped script screenshot capture and width checks |
+| Final poster (`final/poster.*`) | Charts (screenshots of our site), findings and numbers ours; reviewed by us | Layout and HTML generated by Claude from our Milestone 4 site and report |
+| Final write-up (`final/report.*`) | Content from our Milestone 4 report; reviewed by us | Compiled and condensed by Claude |
+| This README's final-milestone sections (deliverables, milestone tags, data-access note, this disclosure) | Reviewed by us | Drafted by Claude |
+
+**Purpose and nature of use.** AI was an assistant for debugging, code review, design and accessibility suggestions, proofreading, test/screenshot scripting and, in the final milestone, for assembling the poster, summary write-up and README documentation from work we had already done. It did not choose our questions, make analysis decisions or produce the findings. Per-milestone statements: [`milestone4/README.md`](milestone4/README.md#ai-use-statement), [`milestone3/README.md`](milestone3/README.md#ai-use-statement), [`milestones/milestone2.md`](milestones/milestone2.md#ai-disclosure).
