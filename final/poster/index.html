@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struck vs. Damaged · Poster · Team 10 (Flight Risk)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+  /* ============================================================
+     CUSTOMIZE: Update colors to match the reference poster style
+     ============================================================ */
+  :root {
+    --blue: #1f5a96; --blue-light: #e8eef6;
+    --orange: #c98a00; --orange-light: #fff7e0;
+    --teal: #2a8a6e; --purple: #5b4a9c; --red: #d1495b;
+    --text: #1d232a; --text-light: #5a6470;
+    --bg: #eef1f5; --card-bg: #fff;
+    --gap: 3mm; --pad: 10mm;
+    --font-scale: 1.3;
+  }
+
+  /* ============================================================
+     CUSTOMIZE: Update poster dimensions (e.g. A1 landscape = 841mm 594mm)
+     ============================================================ */
+  @page { size: 1219mm 914mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-family: 'Nunito', sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { width: 1219mm; height: 914mm; background: var(--bg); overflow: hidden; transform-origin: top left; }
+  #root { width: 100%; height: 100%; display: grid; grid-template-rows: auto 1fr; }
+  @media screen { html { background:#bbb; overflow:hidden; width:100vw; height:100vh; } body { position:absolute; box-shadow:0 4px 30px rgba(0,0,0,.3); border-radius:4px; } }
+  @media print { html { background:none; } body { position:static; transform:none!important; box-shadow:none; border-radius:0; } .toolbar,.divider,.swap-handle,.drop-zone{display:none!important;} }
+  body.preview .divider, body.preview .swap-handle, body.preview .drop-zone { display:none!important; }
+
+  /* === HEADER === */
+  .header { background: linear-gradient(135deg,#0f2f4f,#1f5a96 60%,#2d6fb0); padding:6mm var(--pad) 5mm; display:flex; align-items:center; gap:8mm; }
+  .header-left { flex:1; }
+  .header h1 { font-size:64pt; font-weight:900; line-height:1.1; color:#fff; margin-bottom:2mm; }
+  .header h1 .m { color:#ffd060; }
+  .header .authors { font-size:26pt; color:rgba(255,255,255,.9); font-weight:700; }
+  .header .authors sup { font-size:11pt; color:#ffd060; }
+  .header .aff { font-size:21pt; color:rgba(255,255,255,.7); margin-top:1.5mm; }
+  .header .aff sup { color:#ffd060; font-size:10pt; }
+  .header-logos { display:flex; align-items:center; justify-content:center; gap:10mm; flex-shrink:0; }
+  .header-logos img { height:28mm; object-fit:contain; filter:brightness(0) invert(1); opacity:.85; }
+  .header-right { display:flex; flex-direction:row; align-items:center; gap:6mm; }
+  .badge { font-size:20pt; font-weight:900; color:#fff; background:rgba(255,255,255,.2); border:2px solid rgba(255,255,255,.5); padding:1.5mm 6mm; border-radius:2mm; }
+  .header-right .qr img { width:34mm; height:34mm; border-radius:1.5mm; background:#fff; padding:.8mm; }
+  .header-right .ql { font-size:12pt; color:#ffd060; font-weight:800; text-align:center; }
+  .header-right .qr { text-align:center; }
+
+  /* === POSTER COLUMNS === */
+  .poster { display:flex; gap:var(--gap); padding:var(--gap) var(--pad); min-height:0; flex:1; overflow:hidden; }
+  .col { display:flex; flex-direction:column; gap:var(--gap); min-height:0; overflow:hidden; }
+
+  /* === CARD === */
+  .card { background:var(--card-bg); border-radius:2.5mm; padding:3mm 4mm; box-shadow:0 1px 3px rgba(0,0,0,.08); border-top:2.5px solid var(--blue); display:flex; flex-direction:column; overflow:hidden; min-height:0; flex:0 0 auto; position:relative; transition: outline .15s; }
+  .card.grow { flex:1 1 0; }
+  .card.orange { border-top-color:var(--orange); }
+  .card.teal   { border-top-color:var(--teal); }
+  .card.purple { border-top-color:var(--purple); }
+  .card.red    { border-top-color:var(--red); }
+
+  .card h2 { font-size:calc(11pt * var(--font-scale)); font-weight:800; margin-bottom:1.5mm; flex-shrink:0; color:var(--blue); }
+  .card.orange h2{color:var(--orange);} .card.teal h2{color:var(--teal);} .card.purple h2{color:var(--purple);} .card.red h2{color:var(--red);}
+  .card p,.card li { font-size:calc(9.5pt * var(--font-scale)); line-height:1.3; }
+  .card ul,.card ol { padding-left:5mm; flex-shrink:0; }
+  .card li { margin-bottom:.8mm; }
+  .card li::marker { font-weight:700; }
+
+  /* Highlight box */
+  .hl { background:var(--blue-light); border-left:2.5px solid var(--blue); padding:2.5mm 3.5mm; border-radius:0 1.5mm 1.5mm 0; margin-bottom:1.5mm; flex-shrink:0; }
+  .hl p { font-size:calc(9.5pt * var(--font-scale)); line-height:1.35; font-weight:600; }
+
+  /* Figure — MUST use width/height 100% + object-fit:contain for zero whitespace */
+  .fig { flex:1; display:flex; flex-direction:column; min-height:0; margin:1mm 0; }
+  .fig-wrap { flex:1; display:flex; align-items:center; justify-content:center; min-height:0; overflow:hidden; }
+  .fig-wrap img { width:100%; height:100%; object-fit:contain; border-radius:1.5mm; display:block; }
+  .fig .cap { font-size:calc(7.5pt * var(--font-scale)); color:var(--text-light); margin-top:.8mm; line-height:1.2; flex-shrink:0; }
+  .fig .cap b { color:var(--text); }
+
+  /* Tables */
+  table { width:100%; border-collapse:collapse; font-size:calc(9pt * var(--font-scale)); margin:1.5mm 0; }
+  thead th { background:var(--blue); color:#fff; padding:1.5mm 2.5mm; text-align:left; font-weight:700; font-size:calc(8.5pt * var(--font-scale)); }
+  tbody td { padding:1.2mm 2.5mm; border-bottom:1px solid #eee; }
+  tbody tr:nth-child(even) { background:#f8f9fb; }
+  .best { font-weight:800; color:var(--orange); }
+
+  /* Math */
+  .katex { font-size:calc(10pt * var(--font-scale))!important; }
+  .eq { background:var(--orange-light); border:1px solid var(--orange); border-radius:1.5mm; padding:1.5mm 2.5mm; margin:1.5mm 0; text-align:center; flex-shrink:0; }
+
+  /* Links */
+  .links { display:flex; align-items:center; gap:3mm; background:var(--blue-light); padding:2.5mm 3.5mm; border-radius:1.5mm; margin-top:2mm; flex-shrink:0; }
+  .links .ll { font-size:calc(8.5pt * var(--font-scale)); line-height:1.5; }
+  .links .ll b { color:var(--blue); }
+
+  /* Project-specific */
+  .q { font-size:calc(9pt * var(--font-scale)); font-style:italic; color:var(--text-light); margin-bottom:1.5mm; flex-shrink:0; }
+  .stats { display:flex; gap:3mm; margin:1mm 0 2mm; flex-shrink:0; }
+  .stat { flex:1; background:var(--blue-light); border-radius:1.5mm; padding:2mm 3mm; }
+  .stat b { display:block; font-size:calc(22pt * var(--font-scale)); font-weight:900; color:var(--blue); line-height:1.05; }
+  .stat.dmg b { color:var(--red); }
+  .stat span { font-size:calc(8pt * var(--font-scale)); color:var(--text-light); line-height:1.2; display:block; }
+  .ans { background:var(--orange-light); border-left:2.5px solid #f5b700; padding:2mm 3mm; border-radius:0 1.5mm 1.5mm 0; flex-shrink:0; margin-top:1mm; }
+  .ans p { font-size:calc(9.5pt * var(--font-scale)); line-height:1.3; }
+  .small { font-size:calc(7.5pt * var(--font-scale)) !important; color:var(--text-light); }
+
+  /* === TOOLBAR === */
+  .toolbar { position:fixed; top:8px; right:8px; z-index:1000; display:flex; gap:6px; align-items:center; }
+  .toolbar button { font-family:'Nunito'; font-size:11px; font-weight:700; padding:5px 12px; border-radius:6px; border:none; cursor:pointer; background:#eee; color:#555; }
+  .toolbar button:hover { background:#ddd; }
+
+  /* Swap handles */
+  .card .swap-handle { position:absolute; top:1.5mm; right:1.5mm; width:8mm; height:8mm; background:var(--blue); color:#fff; border-radius:1.5mm; font-size:9pt; text-align:center; line-height:8mm; cursor:pointer; z-index:10; user-select:none; opacity:.4; transition: opacity .15s, background .15s, transform .15s; }
+  .card .swap-handle:hover { opacity:.8; transform:scale(1.15); }
+  .card.swap-selected { outline:3px solid var(--orange); outline-offset:-1px; }
+  .card.swap-selected .swap-handle { background:var(--orange); opacity:1; transform:scale(1.2); }
+
+  /* Dividers (same style for column and row) */
+  .divider { position:relative; z-index:50; flex-shrink:0; }
+  .divider::after { content:''; position:absolute; background:rgba(45,127,193,.12); border-radius:1.5mm; transition:background .15s; }
+  .divider:hover::after, .divider.active::after { background:rgba(45,127,193,.5); }
+  .col-resize { width:6mm; cursor:col-resize; margin:0 -3mm; }
+  .col-resize::after { top:0; bottom:0; left:1.5mm; width:3mm; }
+  .row-resize { height:6mm; cursor:row-resize; margin:-3mm 0; }
+  .row-resize::after { left:0; right:0; top:1.5mm; height:3mm; }
+
+  /* Drop zones */
+  .drop-zone { height:0; position:relative; z-index:60; transition: height .15s; }
+  .drop-zone.visible { height:5mm; }
+  .drop-zone-inner { position:absolute; left:2mm; right:2mm; top:0; bottom:0; border-radius:1.5mm; background:rgba(232,148,58,.15); border:2px dashed var(--orange); transition: background .15s; cursor:pointer; }
+  .drop-zone-inner:hover { background:rgba(232,148,58,.35); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useRef, useEffect, useCallback } = React;
+const MM = 3.7795275591;
+/* CUSTOMIZE: poster dimensions in mm */
+const POSTER_W_MM = 1219; /* 48 in */
+const POSTER_H_MM = 914;  /* 36 in */
+
+/* ================================================================
+   CUSTOMIZE: Card content — one entry per poster section
+   Each card has: title, color (null|'orange'|'teal'|'purple'|'red'),
+   grow (true = fills remaining column space), body (JSX)
+   ================================================================ */
+const CARD_REGISTRY = {
+  tldr: {
+    title: 'The problem & the data',
+    color: null,
+    grow: false,
+    body: (
+      <>
+        <div className="hl"><p>Airports have limited budgets for wildlife control. What matters is not <i>which animals are hit most</i>, but <i>which strikes actually damage aircraft</i>.</p></div>
+        <ul>
+          <li>We separate <b>frequency</b> (how often something is struck) from <b>severity</b> (how likely a reported strike is to damage the aircraft).</li>
+          <li>We break the gap down by species, aircraft part, flight phase and height, season and airport.</li>
+        </ul>
+        <p style={{marginTop:'2mm'}}>FAA National Wildlife Strike Database, full export (Oct 2026). Reporting is voluntary, so we keep three populations apart:</p>
+        <table>
+          <thead><tr><th>Term</th><th>Count</th></tr></thead>
+          <tbody>
+            <tr><td><b>Reports</b> (all)</td><td>357,987</td></tr>
+            <tr><td><b>Damage-coded</b> (damage level filled in)</td><td>231,406 (64.6%)</td></tr>
+            <tr><td><b>Damaging</b> (level M, M?, S, D)</td><td>22,290</td></tr>
+          </tbody>
+        </table>
+        <p><b>Damage rate</b> = damaging ÷ damage-coded, with a 95% Wilson interval. Uncoded reports are drawn hatched, never dropped.</p>
+      </>
+    ),
+  },
+  q1: {
+    title: 'Q1 · More reports, fewer of them damaging',
+    color: null,
+    grow: false,
+    body: (
+      <>
+        <div className="q">How many strikes are reported each year, 1990–2025?</div>
+        <div className="fig"><div className="fig-wrap"><img src="chartB.png" alt="Reports per year by damage status, and damage rate per year with 95% CI" /></div></div>
+        <div className="ans"><p>Reports rose <b>11.5×</b> (2,120 → 24,457) while the damage rate fell <b>21.8% → 5.6%</b>: more minor strikes are reported, not more dangerous ones.</p></div>
+      </>
+    ),
+  },
+  species: {
+    title: 'Q2–Q3 · What gets hit most is not what does damage',
+    color: 'red',
+    grow: true,
+    body: (
+      <>
+        <div className="q">Which species are struck most, which most often damage the aircraft, and how different are the two rankings?</div>
+        <div className="stats">
+          <div className="stat"><b>ρ = 0.00</b><span>rank correlation of frequency vs. damage rate (236 species)</span></div>
+          <div className="stat dmg"><b>86.4%</b><span>of white-tailed deer strikes damage the aircraft (1,404 reports)</span></div>
+          <div className="stat"><b>0.8%</b><span>of barn swallow strikes do (12,233 reports)</span></div>
+        </div>
+        <div className="fig"><div className="fig-wrap"><img src="chartA.png" alt="Scatter of reported strikes (log) vs damage rate, one mark per species" /></div></div>
+        <div className="fig"><div className="fig-wrap"><img src="chartASlope.png" alt="Slope chart re-ranking the 15 most-struck species by damage rate" /></div>
+        <div className="cap"><b>Re-ranking.</b> Of the 15 most-struck species, only Canada goose (#13) and red-tailed hawk (#45) rank in the top 50 by damage rate.</div></div>
+        <div className="fig"><div className="fig-wrap"><img src="chartARegion.png" alt="Species-group mix and damage rate for one FAA region vs all regions" /></div>
+        <div className="cap"><b>By region.</b> Waterfowl are 12.2% of Alaskan reports but under 1% in the South and Southwest — yet damage 33–62% of the time everywhere.</div></div>
+        <div className="ans"><p>The most-struck species are small birds that rarely cause damage. <b>Deer, geese and vultures</b> are struck far less often but do the damage. Mitigation based on strike counts targets the wrong animals.</p></div>
+      </>
+    ),
+  },
+  q4: {
+    title: 'Q4 · The part hit is rarely the part damaged',
+    color: null,
+    grow: false,
+    body: (
+      <>
+        <div className="fig"><div className="fig-wrap"><img src="chartC1.png" alt="Reports per aircraft part and percent damaged" /></div></div>
+        <div className="ans"><p>Wing, windshield and nose are hit most but damaged in 3.7–14.9%. <b>Engines (19.8%)</b> and <b>tail (28.9%)</b> are hit less but damaged far more.</p></div>
+      </>
+    ),
+  },
+  q5: {
+    title: 'Q5 · Higher is rarer, and worse',
+    color: null,
+    grow: false,
+    body: (
+      <>
+        <div className="fig"><div className="fig-wrap"><img src="chartC2.png" alt="Reports and damage rate by phase of flight and departure height" /></div></div>
+        <div className="ans"><p>Approach has the most strikes (91,534; 9.0% damaging). <b>En route</b> strikes are rare but <b>30.3%</b> damaging; on departure the rate rises from 9.5% on the ground to 23.8% at 501–1,500 ft.</p></div>
+      </>
+    ),
+  },
+  q6: {
+    title: 'Q6 · Summer volume, winter damage',
+    color: null,
+    grow: false,
+    body: (
+      <>
+        <div className="fig"><div className="fig-wrap"><img src="chartC3.png" alt="Monthly reports with damage rate and month by time-of-day heatmap" /></div></div>
+        <div className="ans"><p>Reports peak Jul–Sep (6–8% damaging); damage peaks <b>Dec–Mar (16–17%)</b>, up to 24.5% for December nights — consistent with larger birds such as waterfowl in winter.</p></div>
+      </>
+    ),
+  },
+  q8: {
+    title: 'Q8 · Damage is spread thin',
+    color: null,
+    grow: false,
+    body: (
+      <>
+        <div className="fig"><div className="fig-wrap"><img src="chartE.png" alt="Species group by season by phase cells ranked by share of damaging strikes" /></div></div>
+        <div className="ans"><p>No combination exceeds 3% of damaging strikes; waterfowl and raptors on arrival in fall and winter lead. <b>46.3%</b> lack species or phase and can't be attributed.</p></div>
+      </>
+    ),
+  },
+  concl: {
+    title: 'Takeaways & links',
+    color: 'purple',
+    grow: false,
+    body: (
+      <>
+        <ul>
+          <li>Rank wildlife hazards by <b>damage rate</b>, not strike count.</li>
+          <li>Large birds and mammals, engines and tails, higher altitudes and winter carry the damage.</li>
+          <li><b>Q7:</b> airport counts mostly measure reporting effort (26–87% coded), so we make no airport hazard ranking.</li>
+        </ul>
+        <div className="links">
+          <div className="ll"><b>Interactive site:</b> simranmultani197.github.io/struck-vs-damaged/milestone4<br /><b>Code & data:</b> github.com/simranmultani197/struck-vs-damaged</div>
+        </div>
+        <p className="small" style={{marginTop:'2mm'}}><b>AI disclosure.</b> Both team members used Claude (Anthropic, Claude Opus) for debugging, code review, proofreading and test scripting. This poster's layout was generated by Claude with the posterskill template from our site's charts and report, and reviewed by us. Questions, analysis, D3 views and findings are our own.</p>
+      </>
+    ),
+  },
+};
+
+const DEFAULT_LAYOUT = {
+  columns: [
+    { id: 'col1', widthMm: 420, cards: ['tldr', 'q1', 'q5'] },
+    { id: 'col2', widthMm: null, cards: ['species'] },
+    { id: 'col3', widthMm: 300, cards: ['q4', 'q6', 'q8', 'concl'] },
+  ],
+};
+const DEFAULT_CARD_HEIGHTS = {};
+const DEFAULT_FONT_SCALE = 2.2;
+
+const DEFAULT_LOGOS = [];
+
+/* ================================================================
+   FRAMEWORK CODE — generally don't need to modify below this line
+   ================================================================ */
+
+function cloneLayout(layout) {
+  return { columns: layout.columns.map(c => ({ id: c.id, widthMm: c.widthMm, cards: [...c.cards] })) };
+}
+
+const LS_KEY = 'posterConfig-struck-vs-damaged';
+function getFullConfig(layout, cardHeights, fontScale, logos) {
+  return { columns: layout.columns, cardHeights, fontScale, logos };
+}
+function loadInitialConfig() {
+  try { const s = localStorage.getItem(LS_KEY); if (s) return JSON.parse(s); } catch(e) {}
+  return null;
+}
+const INIT_CONFIG = loadInitialConfig();
+
+function PosterApp() {
+  const [layout, setLayout] = useState(INIT_CONFIG ? cloneLayout({columns: INIT_CONFIG.columns}) : cloneLayout(DEFAULT_LAYOUT));
+  const [selectedCard, setSelectedCard] = useState(null);
+  const [cardHeights, setCardHeights] = useState(INIT_CONFIG?.cardHeights || {...DEFAULT_CARD_HEIGHTS});
+  const [preview, setPreview] = useState(false);
+  const [logos, setLogos] = useState(INIT_CONFIG?.logos || DEFAULT_LOGOS);
+  const [fontScale, setFontScaleState] = useState(INIT_CONFIG?.fontScale || DEFAULT_FONT_SCALE);
+  const currentScaleRef = useRef(1);
+  const posterRef = useRef(null);
+
+  useEffect(() => { const cfg = getFullConfig(layout, cardHeights, fontScale, logos); localStorage.setItem(LS_KEY, JSON.stringify(cfg)); }, [layout, cardHeights, fontScale, logos]);
+  useEffect(() => { document.documentElement.style.setProperty('--font-scale', fontScale); }, [fontScale]);
+  useEffect(() => { document.body.classList.toggle('preview', preview); }, [preview]);
+
+  const fit = useCallback(() => {
+    if (window.matchMedia('print').matches) return;
+    const pW = POSTER_W_MM * MM, pH = POSTER_H_MM * MM;
+    const scale = Math.min(window.innerWidth / pW, window.innerHeight / pH);
+    currentScaleRef.current = scale;
+    const left = (window.innerWidth - pW * scale) / 2;
+    const top = (window.innerHeight - pH * scale) / 2;
+    document.body.style.transform = 'translate(' + left + 'px,' + top + 'px) scale(' + scale + ')';
+  }, []);
+  useEffect(() => { fit(); window.addEventListener('resize', fit); return () => window.removeEventListener('resize', fit); }, [fit]);
+
+  useEffect(() => { if (typeof renderMathInElement === 'function') renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]}); });
+
+  useEffect(() => {
+    function handler(e) { if (selectedCard && !e.target.closest('.swap-handle') && !e.target.closest('.drop-zone')) setSelectedCard(null); }
+    document.addEventListener('click', handler); return () => document.removeEventListener('click', handler);
+  }, [selectedCard]);
+
+  function swapCards(id1, id2) {
+    if (id1 === id2) return false;
+    setLayout(prev => { const next = cloneLayout(prev); let l1, l2; for (const c of next.columns) { const i1 = c.cards.indexOf(id1); if (i1!==-1) l1={col:c,idx:i1}; const i2 = c.cards.indexOf(id2); if (i2!==-1) l2={col:c,idx:i2}; } if (!l1||!l2) return prev; l1.col.cards[l1.idx]=id2; l2.col.cards[l2.idx]=id1; return next; });
+    setCardHeights(prev => { const n={...prev}; delete n[id1]; delete n[id2]; return n; });
+    return true;
+  }
+  function moveCard(cardId, targetColId, position) {
+    setLayout(prev => { const next = cloneLayout(prev); for (const c of next.columns) { const i = c.cards.indexOf(cardId); if (i!==-1) { c.cards.splice(i,1); break; } } const tc = next.columns.find(c=>c.id===targetColId); if (!tc) return prev; tc.cards.splice(Math.max(0,Math.min(position,tc.cards.length)),0,cardId); return next; });
+    setCardHeights(prev => { const n={...prev}; delete n[cardId]; return n; });
+  }
+  function setColumnWidth(colId, widthMm) { setLayout(prev => { const next = cloneLayout(prev); const c = next.columns.find(c=>c.id===colId); if (!c) return prev; c.widthMm = widthMm; return next; }); }
+  function setCardHeight(cardId, heightMm) { setCardHeights(prev => ({...prev, [cardId]: heightMm})); }
+  function getRealWaste() { const s=currentScaleRef.current; let total=0; const details=[]; document.querySelectorAll('.fig-wrap img').forEach(img => { const r=img.getBoundingClientRect(); const W=r.width/s, H=r.height/s; const ar=img.naturalWidth/img.naturalHeight; const drawnW=Math.min(W,H*ar), drawnH=Math.min(H,W/ar); const wH=H-drawnH, wW=W-drawnW; total+=wH+wW; details.push({card:img.closest('.card')?.dataset.id,wasteHmm:Math.round(wH/MM),wasteWmm:Math.round(wW/MM)}); }); const over=[]; document.querySelectorAll('.card').forEach(c=>{ if(c.scrollHeight>c.clientHeight+2) over.push(c.dataset.id); }); return {totalMm:Math.round(total/MM),details,overflow:over}; }
+  function getWaste() { let total=0; const details=[]; document.querySelectorAll('.fig-wrap').forEach(fw => { const img=fw.querySelector('img'); if(!img)return; const fr=fw.getBoundingClientRect(),ir=img.getBoundingClientRect(); const wH=Math.abs(fr.height-ir.height),wW=Math.abs(fr.width-ir.width); total+=wH+wW; details.push({card:fw.closest('.card')?.dataset.id,wasteH:Math.round(wH),wasteW:Math.round(wW),pct:Math.round((wH+wW)/(fr.height+fr.width)*100)}); }); return {total:Math.round(total),details}; }
+  function getLayout() { const s=currentScaleRef.current; const r=[]; document.querySelectorAll('#poster > .col').forEach(col => { const cards=[]; col.querySelectorAll('.card').forEach(c => { const b=c.getBoundingClientRect(); cards.push({id:c.dataset.id,height:Math.round(b.height/s),heightMm:Math.round(b.height/s/MM),grow:c.classList.contains('grow')}); }); r.push({colId:col.id,widthPx:Math.round(col.getBoundingClientRect().width/s),widthMm:Math.round(col.getBoundingClientRect().width/s/MM),cards}); }); return r; }
+
+  function resetLayout() { setLayout(cloneLayout(DEFAULT_LAYOUT)); setCardHeights({...DEFAULT_CARD_HEIGHTS}); setFontScaleState(DEFAULT_FONT_SCALE); setLogos([...DEFAULT_LOGOS]); setSelectedCard(null); localStorage.removeItem(LS_KEY); }
+  function saveConfig() { const cfg=getFullConfig(layout,cardHeights,fontScale,logos); const b=new Blob([JSON.stringify(cfg,null,2)+'\n'],{type:'application/json'}); const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='poster-config.json'; a.click(); URL.revokeObjectURL(u); }
+  function copyConfig() { navigator.clipboard.writeText(JSON.stringify(getFullConfig(layout,cardHeights,fontScale,logos),null,2)).then(()=>alert('Config copied! Paste it to Claude.')); }
+  function setFontScale(s) { setFontScaleState(parseFloat(s)||1.3); }
+
+  useEffect(() => { window.posterAPI = { getRealWaste, swapCards, moveCard, setColumnWidth, setCardHeight, setFontScale, getWaste, getLayout, getConfig:()=>getFullConfig(layout,cardHeights,fontScale,logos), resetLayout, saveConfig, copyConfig }; });
+
+  function handleSwapClick(cardId, e) { e.stopPropagation(); if (!selectedCard) setSelectedCard(cardId); else if (selectedCard===cardId) setSelectedCard(null); else { swapCards(selectedCard, cardId); setSelectedCard(null); } }
+  function handleDropZone(targetColId, position, e) { e.stopPropagation(); if (!selectedCard) return; moveCard(selectedCard, targetColId, position); setSelectedCard(null); }
+
+  function handleColResize(dividerIdx, e) {
+    e.preventDefault(); const handle=e.currentTarget; handle.classList.add('active');
+    const leftFixed=layout.columns[dividerIdx].widthMm!=null; const targetColIdx=leftFixed?dividerIdx:dividerIdx+1; const invert=leftFixed?1:-1;
+    const targetEl=document.getElementById(layout.columns[targetColIdx].id);
+    const startX=e.clientX; const scale=currentScaleRef.current;
+    const startW=targetEl.getBoundingClientRect().width/scale;
+    function onMove(ev) { const dx=(ev.clientX-startX)/scale*invert; const newW=Math.max(120,(startW+dx)/MM); setLayout(prev => { const next=cloneLayout(prev); next.columns[targetColIdx].widthMm=Math.round(newW); return next; }); }
+    function onUp() { document.removeEventListener('mousemove',onMove); document.removeEventListener('mouseup',onUp); handle.classList.remove('active'); document.body.style.cursor=''; }
+    document.body.style.cursor='col-resize'; document.addEventListener('mousemove',onMove); document.addEventListener('mouseup',onUp);
+  }
+
+  function handleRowResize(colId, cardAboveIdx, e) {
+    e.preventDefault(); const handle=e.currentTarget; handle.classList.add('active');
+    const col=layout.columns.find(c=>c.id===colId); const aboveId=col.cards[cardAboveIdx];
+    const aboveEl=document.querySelector('[data-id="'+aboveId+'"]'); if(!aboveEl)return;
+    const startY=e.clientY; const scale=currentScaleRef.current; const startH=aboveEl.getBoundingClientRect().height/scale;
+    setCardHeights(prev=>({...prev,[aboveId]:startH/MM}));
+    function onMove(ev) { const dy=(ev.clientY-startY)/scale; setCardHeights(prev=>({...prev,[aboveId]:Math.max(20,(startH+dy)/MM)})); }
+    function onUp() { document.removeEventListener('mousemove',onMove); document.removeEventListener('mouseup',onUp); handle.classList.remove('active'); document.body.style.cursor=''; }
+    document.body.style.cursor='row-resize'; document.addEventListener('mousemove',onMove); document.addEventListener('mouseup',onUp);
+  }
+
+  function isCardGrow(cardId) {
+    if (cardHeights[cardId] != null) return false;
+    for (const col of layout.columns) {
+      const idx = col.cards.indexOf(cardId); if (idx===-1) continue;
+      const hasGrower = col.cards.some(cid => CARD_REGISTRY[cid]?.grow && cardHeights[cid]==null);
+      if (hasGrower) return CARD_REGISTRY[cardId]?.grow || false;
+      const lastFlexible = [...col.cards].reverse().find(cid => cardHeights[cid]==null);
+      return cardId === lastFlexible;
+    }
+    return false;
+  }
+
+  function renderCard(cardId) {
+    const card = CARD_REGISTRY[cardId]; if (!card) return null;
+    const classes = ['card']; if (card.color) classes.push(card.color); if (isCardGrow(cardId)) classes.push('grow'); if (selectedCard===cardId) classes.push('swap-selected');
+    const style = {}; if (cardHeights[cardId]!=null) style.flex='0 0 '+cardHeights[cardId]+'mm';
+    return (<div key={cardId} className={classes.join(' ')} data-id={cardId} style={style}><div className="swap-handle" onClick={(e)=>handleSwapClick(cardId,e)}>&#x2725;</div><h2>{card.title}</h2>{card.body}</div>);
+  }
+
+  function renderDropZone(colId, position) {
+    const visible = selectedCard !== null;
+    return (<div key={'dz-'+colId+'-'+position} className={'drop-zone'+(visible?' visible':'')} onClick={(e)=>handleDropZone(colId,position,e)}>{visible && <div className="drop-zone-inner" />}</div>);
+  }
+
+  function renderColumn(col) {
+    const style = col.widthMm != null ? {flex:'0 0 '+col.widthMm+'mm'} : {flex:'1.5'};
+    const children = [renderDropZone(col.id, 0)];
+    col.cards.forEach((cardId, i) => {
+      children.push(renderCard(cardId));
+      if (i < col.cards.length - 1) children.push(<div key={'row-'+col.id+'-'+i} className="divider row-resize" onMouseDown={(e)=>handleRowResize(col.id,i,e)} />);
+      children.push(renderDropZone(col.id, i + 1));
+    });
+    return (<div key={col.id} className="col" id={col.id} style={style}>{children}</div>);
+  }
+
+  return (
+    <>
+      <div className="toolbar">
+        <button onClick={()=>setPreview(!preview)} style={preview?{background:'#2d7fc1',color:'#fff'}:{}}>{preview?'Edit':'Preview'}</button>
+        {!preview && <>
+          <button onClick={()=>setFontScale(Math.max(0.8,fontScale-0.1))}>A-</button>
+          <button onClick={()=>setFontScale(fontScale+0.1)}>A+</button>
+          <button onClick={saveConfig} title="Download poster-config.json">Save</button>
+          <button onClick={copyConfig} title="Copy config JSON to clipboard">Copy Config</button>
+          <button onClick={resetLayout}>Reset</button>
+        </>}
+      </div>
+
+      {/* CUSTOMIZE: Header content */}
+      <div className="header">
+        <div className="header-left">
+          <h1><span className="m">Struck vs. Damaged:</span> what gets hit most is not what damages aircraft</h1>
+          <div className="authors">Simranjeet Singh · Astha Vairat &nbsp;—&nbsp; Team 10 (Flight Risk)</div>
+          <div className="aff">CS-GY 6313 Information Visualization, NYU Tandon School of Engineering · 357,987 FAA wildlife strike reports, 1990–2026</div>
+        </div>
+        {logos.length > 0 && (
+          <div className="header-logos">
+            {logos.map((logo, i) => (<img key={i} src={logo.src} alt={logo.alt} style={{height:(logo.heightMm||28)+'mm'}} />))}
+          </div>
+        )}
+        <div className="header-right">
+          <div className="badge">Fall 2026</div>
+          <div className="qr"><img src="qr.png" alt="QR code to the interactive site" /><div className="ql">Interactive site</div></div>
+          <div className="qr"><img src="qr-repo.png" alt="QR code to the GitHub repository" /><div className="ql">Code &amp; data</div></div>
+          <div className="qr"><img src="qr-posterskill.png" alt="QR code to posterskill" /><div className="ql">Template: posterskill</div></div>
+        </div>
+      </div>
+
+      <div className="poster" id="poster" ref={posterRef}>
+        {layout.columns.map((col, colIdx) => {
+          const elements = [];
+          if (colIdx > 0) elements.push(<div key={'col-div-'+colIdx} className="divider col-resize" onMouseDown={(e)=>handleColResize(colIdx-1,e)} />);
+          elements.push(renderColumn(col));
+          return elements;
+        })}
+      </div>
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<PosterApp />);
+</script>
+</body>
+</html>

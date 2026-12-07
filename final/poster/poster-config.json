@@ -1,0 +1,33 @@
+{
+  "columns": [
+    {
+      "id": "col1",
+      "widthMm": 420,
+      "cards": [
+        "tldr",
+        "q1",
+        "q5"
+      ]
+    },
+    {
+      "id": "col2",
+      "widthMm": null,
+      "cards": [
+        "species"
+      ]
+    },
+    {
+      "id": "col3",
+      "widthMm": 300,
+      "cards": [
+        "q4",
+        "q6",
+        "q8",
+        "concl"
+      ]
+    }
+  ],
+  "cardHeights": {},
+  "fontScale": 2.2,
+  "logos": []
+}
