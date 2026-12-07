@@ -50,9 +50,6 @@
   .header-logos img { height:28mm; object-fit:contain; filter:brightness(0) invert(1); opacity:.85; }
   .header-right { display:flex; flex-direction:row; align-items:center; gap:6mm; }
   .badge { font-size:15pt; font-weight:900; color:#fff; background:rgba(255,255,255,.2); border:2px solid rgba(255,255,255,.5); padding:1.5mm 6mm; border-radius:2mm; }
-  .header-right .qr img { width:27mm; height:27mm; border-radius:1.5mm; background:#fff; padding:.8mm; }
-  .header-right .ql { font-size:10pt; color:#ffd060; font-weight:800; text-align:center; }
-  .header-right .qr { text-align:center; }
 
   /* === POSTER COLUMNS === */
   .poster { display:flex; gap:var(--gap); padding:var(--gap) var(--pad); min-height:0; flex:1; overflow:hidden; }
@@ -455,9 +452,6 @@ function PosterApp() {
         )}
         <div className="header-right">
           <div className="badge">Fall 2026</div>
-          <div className="qr"><img src="qr.png" alt="QR code to the interactive site" /><div className="ql">Interactive site</div></div>
-          <div className="qr"><img src="qr-repo.png" alt="QR code to the GitHub repository" /><div className="ql">Code &amp; data</div></div>
-          <div className="qr"><img src="qr-posterskill.png" alt="QR code to posterskill" /><div className="ql">Template: posterskill</div></div>
         </div>
       </div>
 
