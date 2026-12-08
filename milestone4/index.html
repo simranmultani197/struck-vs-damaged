@@ -19,7 +19,7 @@
 
 <nav class="toc" aria-label="Sections"><div class="wrap">
   <a href="#intro">Intro</a><a href="#definitions">Definitions</a><a href="#q1">Q1 Trend</a><a href="#q2">Q2–Q3 Species</a>
-  <a href="#q4">Q4 Parts</a><a href="#q5">Q5 Phase & height</a><a href="#q6">Q6 Season</a><a href="#q7">Q7 Airports</a>
+  <a href="#q4">Q4 Parts</a><a href="#q5">Q5 Phase & height</a><a href="#q6">Q6 Season</a>
   <a href="#q8">Q8 Synthesis</a><a href="#changes">Changes</a><a href="#team">Team</a><a href="#ai">AI use</a>
 </div></nav>
 
@@ -29,7 +29,7 @@
 <section id="intro">
   <div class="kicker">Introduction</div>
   <h2>Frequency is not severity</h2>
-  <p class="lead">Wildlife strikes are a growing aviation hazard, and the number reported each year is at a record high. Airports have limited budgets for wildlife control, so knowing <em>which animals are hit most often</em> is less useful than knowing <em>which strikes actually damage aircraft</em>. Using every report in the FAA National Wildlife Strike Database, we show that these two rankings are almost unrelated, then break the gap down by aircraft part, flight phase and height, season and time of day, and airport, and finally ask where damaging strikes concentrate.</p>
+  <p class="lead">Wildlife strikes are a growing aviation hazard, and the number reported each year is at a record high. Airports have limited budgets for wildlife control, so knowing <em>which animals are hit most often</em> is less useful than knowing <em>which strikes actually damage aircraft</em>. Using every report in the FAA National Wildlife Strike Database, we show that these two rankings are almost unrelated, then break the gap down by aircraft part, flight phase and height, and season and time of day, then ask where damaging strikes concentrate.</p>
   <p><b>How to use this page.</b> Hover any bar, dot or cell for exact counts, denominators and 95% intervals. Each question starts with its <b>answer</b>; open <i>“What the chart shows”</i> under a chart for the numbers behind it. Underlined <span class="ref" data-chart="chartB" data-sel=".ref-bars">references like this</span> highlight the part of the chart a number comes from. The charts are <b>linked</b>: click a species in Q2–Q3, a phase in Q5 or a month in Q6, and the synthesis chart (Q8) and species charts filter to match. The active filter is shown in a yellow bar at the top.</p>
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
@@ -170,25 +170,6 @@
   <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
 </section>
 
-<section id="q7" class="qsec">
-  <header class="qhead"><span class="qnum" aria-hidden="true">Q7</span><div><div class="kicker">Airports (optional)</div><h2>What airport counts actually measure</h2></div></header>
-  <p class="q">Which airports have the most reports, and how much of that reflects reporting practice rather than hazard?</p>
-  <div class="answer"><h3>Answer</h3><p>Raw airport counts mostly measure how thoroughly an airport reports, not how hazardous it is. A fair ranking needs strikes per flight; that requires an FAA operations (ATADS) join over the same years, which is not done, so this view stays descriptive.</p></div>
-  <div class="controls" role="group" aria-label="Q7 controls">
-    <label>Sort by <select id="dsort"><option value="n_reports">reports</option><option value="pct_damage_coded">% damage-coded</option><option value="damage_rate">damage rate</option></select></label>
-    <span class="hint">All three measures are drawn in every row, so any sort can be read without hovering.</span>
-  </div>
-  <div class="chart" id="chartD"></div>
-  <details class="evidence"><summary>What the chart shows: the 3 findings behind this answer</summary>
-    <ul>
-      <li>Denver has the most reports (12,030) but only 43% are damage-coded; coding completeness ranges from 26% (Teterboro) to 87% (Sacramento).</li>
-      <li>Damage rates range from about 4% (Nashville) to 18% (Teterboro, from only 620 coded reports).</li>
-      <li>48,465 reports (13.5%) have no airport.</li>
-    </ul>
-  </details>
-  <p class="ai-notice">AI-use notice: see the <a href="#ai">AI-use statement</a>.</p>
-</section>
-
 <section id="q8" class="qsec">
   <header class="qhead"><span class="qnum" aria-hidden="true">Q8</span><div><div class="kicker">Synthesis</div><h2>Where reported damaging strikes concentrate</h2></div></header>
   <p class="q">Taken together, which combinations of species group, season and flight phase account for the largest share of reported damaging strikes?</p>
@@ -223,10 +204,9 @@
     <li><b>Q4:</b> the sort control now says exactly what it sorts by; “damaged” is defined as the FAA part-damage flag; overlap warning added.</li>
     <li><b>Q5:</b> count axes with tick marks added to both bar panels.</li>
     <li><b>Q6:</b> heatmap cells show both values (large = selected metric, small = the other), fixing a mislabelled subtitle.</li>
-    <li><b>Q7:</b> damage rate (with CI) and coding completeness are drawn in every row, so each sort order can be read without hovering.</li>
     <li><b>Accessibility and polish:</b> every chart has an accessible label, controls are keyboard-usable, charts scale to phones and wide screens, and each section ends with an answer box.</li>
   </ul>
-  <p><b>Still incomplete:</b> Q7 has no operations (ATADS) denominator, so it makes no hazard ranking. Linked filtering uses the pre-aggregated tables, so a species click filters by the species <i>group</i> (Q8's level of detail), not by the individual species.</p>
+  <p><b>Still incomplete:</b> Linked filtering uses the pre-aggregated tables, so a species click filters by the species <i>group</i> (Q8's level of detail), not by the individual species.</p>
 </section>
 
 <section id="team">
@@ -234,7 +214,7 @@
   <h2>Division of responsibilities</h2>
   <ul>
     <li><b>Simranjeet Singh:</b> FAA Access-database reader and data pipeline (<code>pipeline/</code>), processed tables and coverage checks, data-access documentation, Milestone 2 Observable Plot sketches; Milestone 4 views for Q1, Q4 and Q5; linked-filter state and data loading (<code>js/app.js</code>); report sections Definitions, Q1, Q4, Q5 and What changed.</li>
-    <li><b>Astha Vairat:</b> Milestone 3 D3 views, Observable notebook and write-up; Milestone 4 views for Q2–Q3, Q6, Q7 and Q8; website layout, styling and accessibility (<code>index.html</code>, <code>css/style.css</code>); report sections Introduction, Q2–Q3, Q6, Q7 and Q8; repository milestone organisation.</li>
+    <li><b>Astha Vairat:</b> Milestone 3 D3 views, Observable notebook and write-up; Milestone 4 views for Q2–Q3, Q6 and Q8; website layout, styling and accessibility (<code>index.html</code>, <code>css/style.css</code>); report sections Introduction, Q2–Q3, Q6 and Q8; repository milestone organisation.</li>
     <li><b>Both:</b> project question and scope, definitions and denominators, responses to instructor feedback, review and testing of all views at desktop, tablet and phone widths, the AI-use statement.</li>
   </ul>
 </section>

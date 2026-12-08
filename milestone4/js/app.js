@@ -3,7 +3,7 @@
 const DATA = "../data/processed/";
 const FILES = {annual: "q1_annual.csv", species: "q2q3_species.csv", family: "q2_family.csv", byRegion: "q2_group_by_region.csv",
   components: "q4_components.csv", phase: "q5_phase.csv", phaseHeight: "q5_phase_height.csv", month: "q6_month.csv",
-  monthTod: "q6_month_time_of_day.csv", airports: "q7_airports.csv", combos: "q8_combinations.csv"};
+  monthTod: "q6_month_time_of_day.csv", combos: "q8_combinations.csv"};
 
 const $ = id => document.getElementById(id);
 const state = {group: null, season: "All", phase: "All", highlight: []};
@@ -96,14 +96,12 @@ function init(D) {
     put("chartASlope", viewASlope(D.species, {width: width($("chartASlope"))}));
     put("chartC1", viewC1(D.components, {width: width($("chartC1")), sortBy: $("c1sort").value}));
     drawC2(); drawC3();
-    put("chartD", viewD(D.airports, {width: width($("chartD")), sortBy: $("dsort").value}));
     drawE();
   };
   document.querySelectorAll("input[name=bmode]").forEach(el => el.addEventListener("input", drawB));
   $("afacet").addEventListener("input", drawA); $("aregion").addEventListener("input", drawA);
   $("c1sort").addEventListener("input", () => put("chartC1", viewC1(D.components, {width: width($("chartC1")), sortBy: $("c1sort").value})));
   $("c2group").addEventListener("input", drawC2); $("c3metric").addEventListener("input", drawC3);
-  $("dsort").addEventListener("input", () => put("chartD", viewD(D.airports, {width: width($("chartD")), sortBy: $("dsort").value})));
   let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(drawAll, 200); });
   drawAll(); syncControls();
 

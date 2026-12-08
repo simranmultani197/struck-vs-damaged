@@ -16,7 +16,7 @@ subtitle: "What gets hit most is not what damages aircraft: 357,987 FAA wildlife
 
 Collisions between aircraft and wildlife are a growing aviation hazard: U.S. strike reports reached a record 24,457 in 2025. Airports have limited budgets for wildlife control, so the useful question is not *which animals are hit most often* but *which strikes actually damage aircraft*. These two are routinely conflated.
 
-We use every report in the **FAA National Wildlife Strike Database** (357,987 reports × 103 columns, 1990 to October 2026; extract refreshed October 2026) to separate **frequency** (how often something is struck) from **severity** (how likely a reported strike is to damage the aircraft), and break the gap down by species, aircraft part, flight phase and height, season and airport.
+We use every report in the **FAA National Wildlife Strike Database** (357,987 reports × 103 columns, 1990 to October 2026; extract refreshed October 2026) to separate **frequency** (how often something is struck) from **severity** (how likely a reported strike is to damage the aircraft), and break the gap down by species, aircraft part, flight phase and height, and season.
 
 Reporting is voluntary and incomplete, so we keep three populations apart throughout:
 
@@ -30,14 +30,13 @@ Reporting is voluntary and incomplete, so we keep three populations apart throug
 
 ## 2. Domain questions
 
-1. How many wildlife strikes are reported each year, and how has that changed from 1990 to 2025?
-2. Which species are struck most often, and does the species mix differ by FAA region?
-3. Which species most often damage the aircraft, and how different is that ranking from the frequency ranking?
-4. Which aircraft components are struck most often, and which strikes most often damage that component?
-5. In which phase of flight and at what height do strikes occur, and how does the damage rate change?
-6. What is the seasonal and time-of-day signature of strikes, and does it line up with migration?
-7. *(Stretch, descoped)* Which airports have the most reports, and how much of that reflects reporting practice? (Originally: normalized by airport operations.)
-8. Which combinations of species group, season and flight phase account for the largest share of damaging strikes?
+- **Q1.** How many wildlife strikes are reported each year, and how has that changed from 1990 to 2025?
+- **Q2.** Which species are struck most often, and does the species mix differ by FAA region?
+- **Q3.** Which species most often damage the aircraft, and how different is that ranking from the frequency ranking?
+- **Q4.** Which aircraft components are struck most often, and which strikes most often damage that component?
+- **Q5.** In which phase of flight and at what height do strikes occur, and how does the damage rate change?
+- **Q6.** What is the seasonal and time-of-day signature of strikes, and does it line up with migration?
+- **Q8.** Which combinations of species group, season and flight phase account for the largest share of damaging strikes?
 
 ## 3. Answers via our visualizations
 
@@ -80,13 +79,6 @@ Approach has the most reports (91,534; 9.0% damaging). En route strikes are rare
 Reports peak July–September (46,000–49,000 a month) when the damage rate is lowest (6–8%); the damage rate peaks December–March (16–17%), with December night strikes damaging 24.5% of the time. Filtering Q8 to winter shows waterfowl causing 35% of attributable damaging strikes.
 **Answer:** the summer peak in strikes coincides with the lowest damage rates and the winter low with the highest — consistent with a seasonal shift toward larger birds such as waterfowl (consistent with migration, not proof of it).
 
-### Q7 (stretch) · Airport counts measure reporting effort
-
-![Q7: top 40 airports — reports, % damage-coded, damage rate](../milestone4/screenshots/chartD.png)
-
-Denver has the most reports (12,030) but only 43% are damage-coded; coding completeness ranges 26–87% across the top 40 airports, and 48,465 reports have no airport.
-**Answer:** raw airport counts mostly reflect how thoroughly an airport reports. A fair hazard ranking needs strikes per flight (FAA ATADS operations); we did not complete that join, so this view stays descriptive.
-
 ### Q8 · Damage is spread thin
 
 ![Q8: species group × season × phase cells ranked by share of damaging strikes](../milestone4/screenshots/chartE.png)
@@ -96,21 +88,20 @@ No single combination exceeds 3% of damaging strikes; the top 15 cells hold 23.4
 
 ### Conclusions and recommendations
 
-**Conclusions.** How often a species is struck tells us almost nothing about how often it damages aircraft (ρ = 0.00). Large birds and mammals, strikes above 500 ft, winter months, and engine and tail hits carry the damage. Raw airport counts mostly measure reporting effort. Missing damage, species and phase codes are the main limit on precision, so every view shows them.
+**Conclusions.** How often a species is struck tells us almost nothing about how often it damages aircraft (ρ = 0.00). Large birds and mammals, strikes above 500 ft, winter months, and engine and tail hits carry the damage. Missing damage, species and phase codes are the main limit on precision, so every view shows them.
 
 **Recommendations** (also on the poster):
 
 1. Rank wildlife hazards by **damage rate**, not strike count: deer, geese, vultures and hawks before small songbirds.
 2. Focus mitigation on **arrivals in fall and winter** and on climb-out above 500 ft.
 3. Make **damage level, species and phase** required report fields: 35% of reports lack damage coding and 46% of damaging strikes cannot be attributed.
-4. Compare airports by **strikes per flight** (FAA ATADS operations), not raw counts.
 
 ## 4. Workload breakdown
 
 | Member | Contributions |
 | ---- | -------------------- |
 | **Simranjeet Singh** | FAA Access-database reader and data pipeline (`pipeline/`), processed tables and coverage/sensitivity checks; data-access documentation; Milestone 2 Observable Plot sketches; Milestone 4 views for Q1 (annual trend), Q4 (components) and Q5 (phase and height); linked-filter state and data loading (`milestone4/js/app.js`); report sections Definitions, Q1, Q4, Q5 and "What changed since Milestone 3"; final repository README, poster and this write-up. |
-| **Astha Vairat** | Milestone 3 D3 views, Observable notebook and write-up; Milestone 4 views for Q2–Q3 (species scatter, slope and region charts), Q6 (season and time of day), Q7 (airports) and Q8 (synthesis); website layout, styling and accessibility (`milestone4/index.html`, `milestone4/css/style.css`); report sections Introduction, Q2–Q3, Q6, Q7, Q8; repository milestone organisation. |
+| **Astha Vairat** | Milestone 3 D3 views, Observable notebook and write-up; Milestone 4 views for Q2–Q3 (species scatter, slope and region charts), Q6 (season and time of day) and Q8 (synthesis); website layout, styling and accessibility (`milestone4/index.html`, `milestone4/css/style.css`); report sections Introduction, Q2–Q3, Q6, Q8; repository milestone organisation. |
 | **Both** | Project question and scope; definitions and denominators; responses to instructor feedback; review and testing of all views at desktop, tablet and phone widths; AI-use statement; review of the final poster and write-up. |
 
 ## 5. AI disclosure statement

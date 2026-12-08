@@ -63,10 +63,7 @@ python pipeline/accdb_reader.py data/raw/Public.accdb data/raw/strikes.csv   # ~
 # 2. build the processed tables (~30 s)
 python pipeline/build.py --raw data/raw/strikes.csv --out data/processed
 
-# 3. optional: add airport operations for View D (Q7)
-python pipeline/build.py --atads data/raw/atads_2016_2025.csv
-
-# 4. regenerate the report's sample tables
+# 3. regenerate the report's sample tables
 python pipeline/sample_tables.py > docs/sample_tables.md
 ```
 
@@ -81,7 +78,6 @@ python pipeline/sample_tables.py > docs/sample_tables.md
 | `q4_components.csv` | C | Q4 | aircraft component |
 | `q5_phase.csv`, `q5_phase_height.csv` | C | Q5 | phase / phase group × FAA height band |
 | `q6_month.csv`, `q6_month_time_of_day.csv` | C | Q6 | month / month × time of day |
-| `q7_airports.csv` | D (stretch) | Q7 | airport (top 40 + UNKNOWN) |
 | `q8_combinations.csv` | E | Q8 | species group × season × phase group |
 | `coverage.csv`, `sensitivity.csv`, `size_class.csv`, `damage_level_counts.csv` | report | all | field / check |
 
@@ -91,15 +87,14 @@ Every rate table has `n_reports`, `n_damage_coded`, `n_damaging`, `pct_damage_co
 
 ## Data access
 
-**Restricted / not in the repository.** The raw FAA database (`Public.accdb`, ~375 MB unzipped) is too large for GitHub, so it is **not committed**: download it from the FAA site below into `data/raw/`. ATADS airport operations must be exported by hand from the FAA ASPM site (no direct file link). All **processed** tables the visualizations use are committed in `data/processed/`, so the website and poster run without the raw data.
+**Restricted / not in the repository.** The raw FAA database (`Public.accdb`, ~375 MB unzipped) is too large for GitHub, so it is **not committed**: download it from the FAA site below into `data/raw/`. All **processed** tables the visualizations use are committed in `data/processed/`, so the website and poster run without the raw data.
 
 | Dataset | Access | Used for |
 | --- | --- | --- |
 | FAA National Wildlife Strike Database | <https://wildlife.faa.gov/> → *Download* → full database (`Public.accdb`, ~375 MB, inside `database.zip`). Our extract was refreshed October 2026. Save to `data/raw/`. Field definitions: <https://wildlife.faa.gov/assets/fieldlist.pdf> (also `read_me.xls` in the download). | All views |
-| FAA ATADS airport operations | <https://aspm.faa.gov/opsnet/sys/main.asp> → *Airport Operations*. Select the 40 airports in `q7_airports.csv`, set calendar years 2016–2025, group by Facility and Date, then *Output → Excel*. Save as CSV with columns `LOC_ID, YEAR, TOTAL_OPS` to `data/raw/atads_2016_2025.csv`. Step-by-step guide: <https://faa.gov/newsroom/airport-operations-and-ranking-reports-using-air-traffic-activity-data-system-atads> | View D (Q7, stretch) |
 | FAA annual report, *Wildlife Strikes to Civil Aircraft in the U.S., 1990–2025* | <https://www.faa.gov/airports/airport_safety/wildlife/arp-Wildlife-Strike-Report-1990-2025.pdf> | Definitions, benchmark figures |
 
-The OurAirports coordinate join from Milestone 1 has been dropped: the descoped Q7 view has no map.
+The OurAirports coordinate join proposed in Milestone 1 has been dropped.
 
 ## Observable notebooks
 

@@ -398,44 +398,6 @@ function viewC3(month, monthTod, {width = 900, metric = "damage_rate", season = 
   return svg.node();
 }
 
-// ------------------------------------------------------------------ View D · Q7 (optional)
-function viewD(airports, {width = 900, sortBy = "n_reports", totalReports = 357987} = {}) {
-  width = W(width);
-  const unk = airports.find(d => d.airport_id === "UNKNOWN");
-  const rows = airports.filter(d => d.airport_id !== "UNKNOWN").sort((a, b) => d3.descending(a[sortBy], b[sortBy]));
-  const H = 140 + rows.length * 18 + 40, m = {l: 230, t: 132};
-  const c1 = [m.l, m.l + (width - m.l) * 0.38], c2 = [c1[1] + 40, c1[1] + 40 + (width - m.l) * 0.24], c3 = [c2[1] + 40, width - 20];
-  const svg = base(width, H, "Q7: top 40 airports by reports, with the share damage-coded and the damage rate");
-  heading(svg, "Most reports ≠ most hazard: what airport counts actually measure",
-    "Top 40 airports by reports · descriptive only: no operations denominator, so no strikes-per-flight ranking");
-  if (unk) svg.append("text").attr("y", 60).attr("font-size", 12)
-    .text(`Not ranked: ${num(unk.n_reports)} reports (${pct(unk.n_reports / totalReports)} of all) have no airport ("UNKNOWN"); ${pct0(unk.pct_damage_coded)} damage-coded.`);
-  const y = d3.scaleBand(rows.map(d => d.airport_id), [m.t, H - 40]).padding(0.18);
-  const x = d3.scaleLinear([0, d3.max(rows, d => d.n_reports)], c1);
-  const xc = d3.scaleLinear([0, 1], c2);
-  const xr = d3.scaleLinear([0, 0.3], c3).clamp(true);
-  const hdr = [["① Reports, 1990–2026", c1, sortBy === "n_reports"], ["② % damage-coded (○)", c2, sortBy === "pct_damage_coded"],
-               ["③ Damage rate (●, 95% CI)", c3, sortBy === "damage_rate"]];
-  for (const [t, [a, b], on] of hdr) svg.append("text").attr("x", (a + b) / 2).attr("y", m.t - 34).attr("text-anchor", "middle")
-    .attr("font-weight", on ? 700 : 400).text(t + (on ? "  ▼ sorted" : ""));
-  svg.append("g").attr("transform", `translate(0,${m.t - 4})`).call(d3.axisTop(x).ticks(4, "~s"));
-  svg.append("g").attr("transform", `translate(0,${m.t - 4})`).call(d3.axisTop(xc).ticks(4).tickFormat(pct0));
-  svg.append("g").attr("transform", `translate(0,${m.t - 4})`).call(d3.axisTop(xr).ticks(3).tickFormat(pct0));
-  const cy = d => y(d.airport_id) + y.bandwidth() / 2;
-  svg.append("g").selectAll("rect").data(rows).join("rect").attr("x", c1[0]).attr("y", d => y(d.airport_id)).attr("height", y.bandwidth())
-    .attr("width", d => x(d.n_reports) - c1[0]).attr("fill", C.count).call(tip, d => `${d.airport_id} ${d.airport_name} (${d.state})\n` + rateTip(d));
-  svg.append("g").attr("transform", `translate(${m.l},0)`)
-    .call(d3.axisLeft(y).tickSize(0).tickFormat(id => { const d = rows.find(r => r.airport_id === id); return `${id} · ${d.airport_name.slice(0, 24)}`; }))
-    .call(g => g.select(".domain").remove()).call(g => g.selectAll("text").attr("font-size", 10));
-  svg.append("g").selectAll("circle").data(rows).join("circle").attr("cx", d => xc(d.pct_damage_coded)).attr("cy", cy)
-    .attr("r", 4.5).attr("fill", "none").attr("stroke", C.coded).call(tip, d => `${d.airport_id}: ${pct(d.pct_damage_coded)} of reports damage-coded`);
-  const r = svg.append("g").selectAll("g").data(rows).join("g").call(tip, d => `${d.airport_id}\n` + rateTip(d));
-  r.append("line").attr("x1", d => xr(d.ci95_lo)).attr("x2", d => xr(d.ci95_hi)).attr("y1", cy).attr("y2", cy).attr("stroke", C.rate);
-  r.append("circle").attr("cx", d => xr(d.damage_rate)).attr("cy", cy).attr("r", 4).attr("fill", C.rate);
-  r.append("text").attr("x", d => Math.max(xr(d.damage_rate) + 7, xr(d.ci95_hi) + 4)).attr("y", d => cy(d) + 3.5).attr("font-size", 9.5).text(d => pct0(d.damage_rate));
-  return svg.node();
-}
-
 // ------------------------------------------------------------------ View E · Q8 synthesis
 // Shares are recomputed inside the filtered population (M2 feedback); the share of ALL damaging strikes is kept in labels.
 function viewE(combos, {width = 900, season = "All", phaseGroup = "All", group = null, topN = 15} = {}) {
